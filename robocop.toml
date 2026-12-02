@@ -1,0 +1,41 @@
+[tool.robocop.lint]
+select = [
+    "ALL"
+]
+ignore = [
+    "missing-doc-resource-file",
+    "missing-doc-keyword",
+    "wrong-case-in-keyword-name",
+    "section-variable-not-uppercase",
+    "line-too-long",
+    "underscore-in-keyword-name",
+    "trailing-whitespace",
+    "missing-doc-test-case",
+    "too-many-calls-in-test-case",
+    "too-many-calls-in-keyword",
+    "too-long-keyword",
+    "too-many-arguments",
+    "first-argument-in-new-line",
+    "empty-lines-between-keywords",
+    "sleep-keyword-used",
+    "missing-space-after-comment",
+    "too-long-test-case",
+    "ANN01",
+    "ANN02",
+    "ANN03",
+    "COM06",
+]
+
+[tool.robocop.format]
+diff = false
+configure = [
+    "AlignKeywordsSection.enabled=True",
+    "AlignKeywordsSection.widths=50,10,25",
+    "AlignKeywordsSection.handle_too_long=overflow",
+    "AlignKeywordsSection.alignment_type=fixed",
+    "AlignTestCasesSection.enabled=True",
+    "AlignTestCasesSection.widths=50,10,25",
+    "AlignSettingsSection.up_to_column=0",
+    "SplitTooLongLine.enabled=False",
+    "SplitTooLongLine.line_length=250",
+]

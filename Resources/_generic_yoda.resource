@@ -1,0 +1,63 @@
+*** Settings ***
+Library     DateTime
+Library     SeleniumLibrary
+Library     String
+Library     OperatingSystem
+Library     Collections
+# Resource    ../../../Common/Web/browser.resource
+# Resource    ../../../Common/Web/browser_helper.resource
+# Resource    ../../../Common/Generators/timestamp.resource
+
+
+*** Variables ***
+${timestamp}    ${EMPTY}
+
+
+*** Keywords ***
+Run Suite Initialization
+    # suite.Setup
+    ${calendar_date}                  DateTime.Get Current Date   result_format=%Y%m%d%H%M%S
+    Set Suite Variable                ${timestamp}    ${calendar_date}   
+
+Click Element And Highlight
+    [Arguments]                                         ${xpath}   
+    Set Selenium Timeout  60s
+    SeleniumLibrary.Wait Until Element Is Visible       ${xpath} 
+    SeleniumLibrary.Click Element                       ${xpath}
+    sleep   1s
+
+Input Text And Highlight
+    [Arguments]                                     ${xpath}    ${value}   
+    Set Selenium Timeout  60s
+    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}    
+    SeleniumLibrary.Input Text                      ${xpath}    ${value}
+   
+Input Password And Highlight
+    [Arguments]                                     ${xpath}    ${value}  
+    Set Selenium Timeout  60s 
+    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}  
+    SeleniumLibrary.Input Password                  ${xpath}    ${value}
+
+Wait Until Element Is Visible And Highlight
+    [Arguments]                                     ${xpath}   
+    Set Selenium Timeout  60s
+    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}   
+
+Put into view and click
+    [Arguments]                             ${xpath}
+    Wait Until Element Is Visible           ${xpath}
+    ${x}=                                   Get Horizontal Position     ${xpath}
+    ${y}=                                   Get Vertical Position       ${xpath}
+    # ${y}=                                   Set Variable                ${${y}-${500}}
+    Execute Javascript                      window.scrollTo(${x}, ${${y}-${500}})
+    sleep  5
+    Click Element                           ${xpath}
+
+Put into view and input text
+    [Arguments]                             ${xpath}  ${value}
+    Wait Until Element Is Visible           ${xpath}
+    ${x}=                                   Get Horizontal Position     ${xpath}
+    ${y}=                                   Get Vertical Position       ${xpath}
+    Execute Javascript                      window.scrollTo(${x}, ${${y}-${500}})
+    sleep  5
+    SeleniumLibrary.Input Text              ${xpath}  ${value}

@@ -1,0 +1,89 @@
+{
+    "links": [
+        {
+            "rel": "describedby", 
+            "href": "https://yoda.uu.nl/schemas/default-3/metadata.json"
+        }
+    ], 
+    "Discipline": [
+        "Natural Sciences - Computer and information sciences (1.2)"
+    ], 
+    "Language": "en - English", 
+    "Collected": {}, 
+    "Covered_Geolocation_Place": [
+        "Utrecht"
+    ], 
+    "Covered_Period": {}, 
+    "Retention_Period": 10, 
+    "Data_Type": "Dataset", 
+    "Funding_Reference": [
+        {}
+    ], 
+    "Creator": [
+        {
+            "Name": {
+                "Family_Name": "Janssen", 
+                "Given_Name": "Jan"
+            }, 
+            "Affiliation": [
+                {
+                    "Affiliation_Name": "Utrecht University", 
+                    "Affiliation_Identifier": ""
+                }
+            ], 
+            "Person_Identifier": [
+                {}
+            ]
+        }
+    ], 
+    "Contributor": [
+        {
+            "Name": {
+                "Family_Name": "Peterson", 
+                "Given_Name": "Pete"
+            }, 
+            "Affiliation": [
+                {
+                    "Affiliation_Name": "Utrecht University", 
+                    "Affiliation_Identifier": ""
+                }
+            ], 
+            "Person_Identifier": [
+                {}
+            ], 
+            "Contributor_Type": "Researcher"
+        }, 
+        {
+            "Name": {
+                "Family_Name": "Franken", 
+                "Given_Name": "Frank"
+            }, 
+            "Affiliation": [
+                {
+                    "Affiliation_Name": "Utrecht University", 
+                    "Affiliation_Identifier": ""
+                }
+            ], 
+            "Person_Identifier": [
+                {}
+            ], 
+            "Contributor_Type": "Researcher"
+        }
+    ], 
+    "Data_Access_Restriction": "Open - freely retrievable", 
+    "License": "Creative Commons Attribution 4.0 International Public License", 
+    "Description": "RDM Policy Framework of the Utrecht University.", 
+    "Title": "University policy framework for research data Utrecht University", 
+    "Data_Classification": "Public", 
+    "Version": "1.0", 
+    "Keyword": [
+        "RDM", 
+        "Research Data Management", 
+        "Policy"
+    ], 
+    "Related_Resource": [
+        {
+            "Persistent_Identifier": {}
+        }
+    ]
+}
