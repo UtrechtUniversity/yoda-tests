@@ -1,9 +1,9 @@
 *** Settings ***
-Library     DateTime
-Library     SeleniumLibrary
-Library     String
-Library     OperatingSystem
 Library     Collections
+Library     DateTime
+Library     OperatingSystem
+Library     String
+Library     SeleniumLibrary
 # Resource    ../../../Common/Web/browser.resource
 # Resource    ../../../Common/Web/browser_helper.resource
 # Resource    ../../../Common/Generators/timestamp.resource
@@ -16,7 +16,7 @@ ${ELEMENT_TIMEOUT}    10s
 *** Keywords ***
 Run Suite Initialization
     # suite.Setup
-    ${calendar_date: str}             DateTime.Get Current Date   result_format=%Y%m%d%H%M%S
+    ${calendar_date: str}=            DateTime.Get Current Date   result_format=%Y%m%d%H%M%S
     Set Suite Variable                ${timestamp}    ${calendar_date}
 
 Click Element And Highlight

@@ -217,7 +217,7 @@ Check GoCommands Data
     Click Element And Highlight                       ${gocommands}
     # We check the value of "irods_host:" is not empty
     Wait Until Element Is Visible And Highlight       //span[text()="irods_host:"]
-    ${valuehost: str}                                 Get Text                           //span[text()="irods_host:"]/following-sibling::span
+    ${valuehost: str}=                                Get Text                           //span[text()="irods_host:"]/following-sibling::span
     ${valuehost_stripped: str}=                       Strip String                       ${valuehost}
     Should Not Be Empty                               ${valuehost_stripped}              irods_host: has no value!
     # We check the value of irods_user_name: matches the currently logged in user’s name

@@ -14,7 +14,6 @@ Suite Setup         Run Suite Initialization
 Test Setup          TestSetup
 Test Teardown       SeleniumLibrary.Close browser
 
-Default Tags        yoda
 
 
 *** Variables ***
