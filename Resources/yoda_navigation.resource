@@ -420,7 +420,7 @@ Check color of warning banner
 
 Verify Publication Terms
     ${calendar_date: str}                             DateTime.Get Current Date          result_format=%d/%m/%Y
-    ${testterms: str}                                 VAR       <h2>This is a Publication Terms Test executed On ${calendar_date}</h2>
+    VAR    ${testterms: str}                          <h2>This is a Publication Terms Test executed On ${calendar_date}</h2>
     Input Text And Highlight                          //textarea[@id="admin-publication-terms"]                   ${testterms}${MULTILINE_TERMS_ESPECIAL}
     Put into view and click                           //button[@id="admin-set-terms"]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Publication terms updated successfully.")]]
