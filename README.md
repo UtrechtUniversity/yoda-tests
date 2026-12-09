@@ -8,9 +8,12 @@ python3 -m venv venv
 . venv/bin/activate
 
 python3 -m pip install -r requirements.txt
-
-robot Tests/yoda.robot
 ```
+
+Install latest gecko driver
+https://github.com/mozilla/geckodriver/releases
+
+## Commandline
 
 ## Code IDE
 Recommend this extension
