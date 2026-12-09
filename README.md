@@ -1,5 +1,10 @@
 
+
+
 # Setup
+## Code IDE
+Recommend this extension
+https://marketplace.visualstudio.com/items?itemName=d-biehl.robotcode
 
 ## Against docker
 in gitbash:
