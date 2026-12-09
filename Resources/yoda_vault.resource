@@ -8,11 +8,11 @@ Verify Vault Submission is Unpublished
     [Arguments]                                       ${Timestamp}
     Navigation Bar: Go To Vault
     Select vault research folder                      ${Timestamp}
-    ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
+    ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible And Highlight
     ...                                               //a[contains(text(), "research-tqs${Timestamp}")]
     WHILE    not ${status}
         Reload Page
-        ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
+        ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible And Highlight
         ...                                               //a[contains(text(), "research-tqs${Timestamp}")]
     END
     Click Element And Highlight                       //a[contains(text(), "research-tqs${Timestamp}")]
@@ -24,7 +24,7 @@ Edit Metadata
     FOR    ${retry}    IN RANGE    3
         Sleep                                             5s
         ${status: bool}                                   Run Keyword And Return Status
-        ...                                               Wait Until Element Is Visible                               //button[contains(text(),"Update")]               timeout=5s
+        ...                                               Wait Until Element Is Visible      //button[contains(text(),"Update")]               timeout=5s
 
         IF    ${status}
             Click Element And Highlight                       //button[contains(text(),"Update")]

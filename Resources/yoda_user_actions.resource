@@ -6,9 +6,9 @@ Resource    ./yoda_navigation.resource
 
 
 *** Variables ***
-${gocommands}       //a[@href="#Gocommands"]
+${gocommands}      //a[@href="#Gocommands"]
 #Insert your download directory without C:
-${DOWNLOAD_DIR}      /home/claire/Downloads
+${DOWNLOAD_DIR}    /home/claire/Downloads
 
 
 *** Keywords ***
@@ -23,13 +23,13 @@ Functional Admin Creates Group, Adds Users And Roles
     ...                                               ${datamanager_mail}
     ...                                               ${researcher_mail}
     ...                                               ${groupmanager_mail}
-    # Login Yoda                                        ${admin_user_mail}                 ${admin_user_id}
+    # Login Yoda    ${admin_user_mail}    ${admin_user_id}
     Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
     Go to group manager menu
     Create Group                                      research-                          ${test_main_category}    ${test_subcategory}      ${timestamp}             ${schema}
-    Add User To Group                                 researcher                       ${researcher_mail}       research-tqs${timestamp}
-    Add User To Group                                 datamanager                      ${datamanager_mail}      research-tqs${timestamp}
-    Add User To Group                                 groupmanager                     ${groupmanager_mail}     research-tqs${timestamp}
+    Add User To Group                                 researcher                         ${researcher_mail}       research-tqs${timestamp}
+    Add User To Group                                 datamanager                        ${datamanager_mail}      research-tqs${timestamp}
+    Add User To Group                                 groupmanager                       ${groupmanager_mail}     research-tqs${timestamp}
     # Add viewer rights only to groupmanager
     Add Role To User                                  Viewer rights
     Logout Yoda
@@ -47,8 +47,8 @@ Functional Admin Creates Simple Research Group
     Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
     Go to group manager menu
     Create Group                                      research-                          ${test_main_category}    ${test_subcategory}      ${timestamp}             ${schema}
-    Add User To Group                                 researcher                       ${researcher_mail}       research-tqs${timestamp}
-    Add User To Group                                 datamanager                      ${datamanager_mail}      research-tqs${timestamp}
+    Add User To Group                                 researcher                         ${researcher_mail}       research-tqs${timestamp}
+    Add User To Group                                 datamanager                        ${datamanager_mail}      research-tqs${timestamp}
     Logout Yoda
 
 Group Manager Has Viewer Rights Only
@@ -231,7 +231,7 @@ Check GoCommands Data
 
 Wait For Downloaded File
     [Arguments]                                       ${file_name}                       ${timeout}=30s
-    ${downloaded_file: str}=                          VAR                       ${DOWNLOAD_DIR}/${file_name}
+    ${downloaded_file: str}=                          VAR       ${DOWNLOAD_DIR}/${file_name}
     Wait Until Created                                ${downloaded_file}                 ${timeout}
     Wait Until Keyword Succeeds                       ${timeout}                         1s                       File Should Not Be Empty                          ${downloaded_file}
     RETURN                                            ${downloaded_file}

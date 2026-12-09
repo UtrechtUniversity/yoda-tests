@@ -3,13 +3,13 @@ Resource    ./_generic_yoda.resource
 
 
 *** Variables ***
-${collected_start_date}                 //input[@id="yoda_Collected_Start_Date"]
-${collected_end_date}                   //input[@id="yoda_Collected_End_Date"]
-${covered_period_start_date}            //input[@id="yoda_Covered_Period_Start_Date"]
-${covered_period_end_date}              //input[@id="yoda_Covered_Period_End_Date"]
-${covered_period_start_date_EPOS}       //input[@id="yoda_GeoLocation_0_Description_Temporal_Start_Date"]
-${covered_period_end_date_EPOS}         //input[@id="yoda_GeoLocation_0_Description_Temporal_End_Date"]
-${embargo_end_date}                     //input[@id="yoda_Embargo_End_Date"]
+${collected_start_date}              //input[@id="yoda_Collected_Start_Date"]
+${collected_end_date}                //input[@id="yoda_Collected_End_Date"]
+${covered_period_start_date}         //input[@id="yoda_Covered_Period_Start_Date"]
+${covered_period_end_date}           //input[@id="yoda_Covered_Period_End_Date"]
+${covered_period_start_date_EPOS}    //input[@id="yoda_GeoLocation_0_Description_Temporal_Start_Date"]
+${covered_period_end_date_EPOS}      //input[@id="yoda_GeoLocation_0_Description_Temporal_End_Date"]
+${embargo_end_date}                  //input[@id="yoda_Embargo_End_Date"]
 
 
 *** Keywords ***
@@ -24,12 +24,12 @@ Fill In Date Field
     END
 
 Fill In Default-3 Metadata Form
-    ${day: str}                                       DateTime.Get Current Date    result_format=%d
-    ${month: str}                                     DateTime.Get Current Date    result_format=%m
-    ${current_year: str}                              DateTime.Get Current Date    result_format=%Y
-    ${next_year: str}                                 DateTime.Get Current Date    result_format=%Y  increment=+365 days
+    ${day: str}                                       DateTime.Get Current Date          result_format=%d
+    ${month: str}                                     DateTime.Get Current Date          result_format=%m
+    ${current_year: str}                              DateTime.Get Current Date          result_format=%Y
+    ${next_year: str}                                 DateTime.Get Current Date          result_format=%Y         increment=+365 days
     # This is a check to empty metadata form if partially filled in
-    ${empty: bool}                                     Run Keyword And Return Status                               Element Should Be Visible
+    ${empty: bool}                                    Run Keyword And Return Status      Element Should Be Visible
     ...                                               //button[contains(text(), "Delete all metadata")]
     IF    $empty
         Click Element And Highlight                       //button[contains(text(), "Delete all metadata")]
@@ -47,7 +47,7 @@ Fill In Default-3 Metadata Form
     Input Text And Highlight                          //input[@id="yoda_Version"]        ${version}
     # Collection process
     Click Element And Highlight                       //input[@id="yoda_Collected_Start_Date"]
-    Fill In Date Field                                field=${collected_start_date}                               day=${day}               month=${month}           year=${current_year}
+    Fill In Date Field                                field=${collected_start_date}      day=${day}               month=${month}           year=${current_year}
     Click Element And Highlight                       //input[@id="yoda_Collected_End_Date"]
     Fill In Date Field                                field=${collected_end_date}        day=${day}               month=${month}           year=${next_year}
     # Location
@@ -58,7 +58,7 @@ Fill In Default-3 Metadata Form
     Click Element And Highlight                       //input[@id="yoda_Collected_End_Date"]
     Fill In Date Field                                field=${covered_period_end_date}                            day=${day}               month=${month}           year=${next_year}
     # Keywords
-    Input Text And Highlight                          //input[@id="yoda_Keyword_0"]                               TEST
+    Input Text And Highlight                          //input[@id="yoda_Keyword_0"]      TEST
     # Relation type
     Put into view and click                           //input[@id="react-select-4-input"]
     Click Element And Highlight                       //input[@id="react-select-4-input"]
@@ -126,12 +126,12 @@ Fill In Default-3 Metadata Form
     Click Element And Highlight                       //a[@title="Close metadata form"]
 
 Fill In epos-msl-0 Metadata Form
-    ${day: str}                                       DateTime.Get Current Date    result_format=%d
-    ${month: str}                                     DateTime.Get Current Date    result_format=%m
-    ${current_year: str}                              DateTime.Get Current Date    result_format=%Y
-    ${next_year: str}                                 DateTime.Get Current Date    result_format=%Y  increment=+365 days
+    ${day: str}                                       DateTime.Get Current Date          result_format=%d
+    ${month: str}                                     DateTime.Get Current Date          result_format=%m
+    ${current_year: str}                              DateTime.Get Current Date          result_format=%Y
+    ${next_year: str}                                 DateTime.Get Current Date          result_format=%Y         increment=+365 days
     # This is a check to empty metadata form if partially filled in
-    ${empty: bool}                                    Run Keyword And Return Status                               Element Should Be Visible
+    ${empty: bool}                                    Run Keyword And Return Status      Element Should Be Visible
     ...                                               //button[contains(text(), "Delete all metadata")]
     IF    $empty
         Click Element And Highlight                       //button[contains(text(), "Delete all metadata")]
@@ -152,7 +152,7 @@ Fill In epos-msl-0 Metadata Form
     Input Text And Highlight                          //input[@id="yoda_Version"]        ${version}
     # Collection period
     Click Element And Highlight                       //input[@id="yoda_Collected_Start_Date"]
-    Fill In Date Field                                field=${collected_start_date}                               day=${day}               month=${month}           year=${current_year}
+    Fill In Date Field                                field=${collected_start_date}      day=${day}               month=${month}           year=${current_year}
     Click Element And Highlight                       //input[@id="yoda_Collected_End_Date"]
     Fill In Date Field                                field=${collected_end_date}        day=${day}               month=${month}           year=${next_year}
     # Location
@@ -195,9 +195,9 @@ Fill In epos-msl-0 Metadata Form
     Click Element And Highlight                       //input[@id="react-select-8-input"]
     Click Element And Highlight                       //div[contains(text(), "Public")]
     # Creator - Given Name
-    Put into view and input text                      //input[@id="yoda_Creator_0_Name_Given_Name"]              test
+    Put into view and input text                      //input[@id="yoda_Creator_0_Name_Given_Name"]               test
     # Creator - Family Name
-    Input Text And Highlight                          //input[@id="yoda_Creator_0_Name_Family_Name"]             creator
+    Input Text And Highlight                          //input[@id="yoda_Creator_0_Name_Family_Name"]              creator
     # Creator - Affiliation name
     Put into view and click                           //input[@id="react-select-9-input"]
     Click Element And Highlight                       //div[contains(text(), "Alfa College")]

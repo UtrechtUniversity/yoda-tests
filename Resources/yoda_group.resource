@@ -3,15 +3,15 @@ Resource    ./_generic_yoda.resource
 
 
 *** Variables ***
-${input_expiration_date}            //input[@id="f-group-create-expiration-date"]
-${dropdown_data_classification}     //span[@id="select2-f-group-create-data-classification-container"]
+${input_expiration_date}           //input[@id="f-group-create-expiration-date"]
+${dropdown_data_classification}    //span[@id="select2-f-group-create-data-classification-container"]
 
 
 *** Keywords ***
 Check And Delete datamanager Group
     [Arguments]                                       ${test_main_category}
     Put Into View And Click                           //div[@data-name="${test_main_category}"]/a/i
-    ${status: bool}                                   Run Keyword And Return Status                               Click Element And Highlight
+    ${status: bool}                                   Run Keyword And Return Status      Click Element And Highlight
     ...                                               //a[@data-name="datamanager-${test_main_category}"]
     IF    "${status}" == "True"
         Remove Group                                      datamanager-${test_main_category}
@@ -19,9 +19,9 @@ Check And Delete datamanager Group
 
 Create Group
     [Arguments]                                       ${grouptype}                       ${test_main_category}    ${test_subcategory}      ${timestamp}             ${schema}
-    ${day: str}                                            DateTime.Get Current Date          result_format=%d
-    ${month: str}                                          DateTime.get current date          result_format=%m
-    ${next_year: str}                                      DateTime.get current date          result_format=%Y     increment=366 days
+    ${day: str}                                       DateTime.Get Current Date          result_format=%d
+    ${month: str}                                     DateTime.get current date          result_format=%m
+    ${next_year: str}                                 DateTime.get current date          result_format=%Y         increment=366 days
 
     Click Element And Highlight                       //button[@title="Create new group"]
     # Select Category

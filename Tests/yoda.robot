@@ -1,33 +1,33 @@
 *** Settings ***
-Documentation       Yoda testautomation
+Documentation    Yoda testautomation
 
-Library             DateTime
-# Resource            ../../../Common/Suite/suite.resource
-Resource            ../Resources/_generic_yoda.resource
-Resource            ../Resources/yoda_group.resource
-Resource            ../Resources/yoda_login.resource
-Resource            ../Resources/yoda_navigation.resource
-Resource            ../Resources/yoda_user_actions.resource
+Library          DateTime
+# Resource    ../../../Common/Suite/suite.resource
+Resource         ../Resources/_generic_yoda.resource
+Resource         ../Resources/yoda_group.resource
+Resource         ../Resources/yoda_login.resource
+Resource         ../Resources/yoda_navigation.resource
+Resource         ../Resources/yoda_user_actions.resource
 
-Suite Setup         Run Suite Initialization
-# Suite Teardown      suite.Teardown
-Test Setup          TestSetup
-Test Teardown       SeleniumLibrary.Close browser
+Suite Setup      Run Suite Initialization
+# Suite Teardown    suite.Teardown
+Test Setup       TestSetup
+Test Teardown    SeleniumLibrary.Close browser
 
 
 *** Variables ***
-${URL}                      about:blank
-${BROWSER}                  Firefox
-${admin_user_mail}          functionaladminpriv
-${admin_user_id}            functionaladminpriv
-${datamanager_mail}         datamanager
-${datamanager_id}           datamanager
-${researcher_mail}          researcher
-${researcher_id}            researcher
-${groupmanager_mail}        groupmanager
-${groupmanager_id}          groupmanager
-${test_main_category}       test-automation
-${test_subcategory}         tqstestsubcat
+${URL}                   about:blank
+${BROWSER}               Firefox
+${admin_user_mail}       functionaladminpriv
+${admin_user_id}         functionaladminpriv
+${datamanager_mail}      datamanager
+${datamanager_id}        datamanager
+${researcher_mail}       researcher
+${researcher_id}         researcher
+${groupmanager_mail}     groupmanager
+${groupmanager_id}       groupmanager
+${test_main_category}    test-automation
+${test_subcategory}      tqstestsubcat
 
 
 *** Test Cases ***
@@ -230,7 +230,7 @@ Metadata Form epos-msl-0 Regression Test
 
 Check Banner, Theme And Terms And Conditions
     [Documentation]    As an administrator, check if you can edit banners, themes and terms and conditions.
-    Login Local Yoda                                        ${admin_user_mail}                 ${admin_user_id}
+    Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
     Go to admin menu
     Create and verify Banner
     Select theme                                      vu
@@ -242,7 +242,7 @@ Check Banner, Theme And Terms And Conditions
 
 Check If Researcher Has No Admin Rights
     [Documentation]    Check if a researcher had no admin rights
-    Login Local Yoda                                        ${researcher_mail}                 ${researcher_id}
+    Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Verify Admin Menu Is Not Visible
     Logout Yoda
 
@@ -258,7 +258,7 @@ Functional Admin Creates And Deletes Research Group
 
 Check GoCommands
     [Documentation]    As a researcher, navigate to data transfer page and evaluate GoCommands parameters.
-    Login Local Yoda                                        ${researcher_mail}                 ${researcher_id}
+    Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Go to Data Transfer
     Check GoCommands Data
     Download And Check YAML File
@@ -266,8 +266,8 @@ Check GoCommands
 
 *** Keywords ***
 TestSetup
-    # ${options}                              Get Browser Options
-    # Create Webdriver                        ${BROWSER}                  options=${options}
-    Create Webdriver                        ${BROWSER}
-    SeleniumLibrary.Go To                   ${URL}
+    # ${options}    Get Browser Options
+    # Create Webdriver    ${BROWSER}    options=${options}
+    Create Webdriver                                  ${BROWSER}
+    SeleniumLibrary.Go To                             ${URL}
     maximize browser window
