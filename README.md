@@ -1,7 +1,17 @@
-
-
-
 # Setup
+
+## Install
+```bash
+git clone git@github.com:UtrechtUniversity/yoda-tests.git
+
+python3 -m venv venv
+. venv/bin/activate
+
+python3 -m pip install -r requirements.txt
+
+robot Tests/yoda.robot
+```
+
 ## Code IDE
 Recommend this extension
 https://marketplace.visualstudio.com/items?itemName=d-biehl.robotcode
