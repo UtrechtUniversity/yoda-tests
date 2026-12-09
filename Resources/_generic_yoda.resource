@@ -11,37 +11,36 @@ Library     Collections
 
 *** Variables ***
 ${timestamp}    ${EMPTY}
-
+${ELEMENT_TIMEOUT}    10s
 
 *** Keywords ***
 Run Suite Initialization
     # suite.Setup
     ${calendar_date}                  DateTime.Get Current Date   result_format=%Y%m%d%H%M%S
-    Set Suite Variable                ${timestamp}    ${calendar_date}   
+    Set Suite Variable                ${timestamp}    ${calendar_date}
 
 Click Element And Highlight
-    [Arguments]                                         ${xpath}   
-    Set Selenium Timeout  60s
-    SeleniumLibrary.Wait Until Element Is Visible       ${xpath} 
-    SeleniumLibrary.Click Element                       ${xpath}
-    sleep   1s
+    [Arguments]                                     ${xpath}
+    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}    timeout=${ELEMENT_TIMEOUT}
+    SeleniumLibrary.Wait Until Element Is Enabled   ${xpath}    timeout=${ELEMENT_TIMEOUT}
+    SeleniumLibrary.Click Element                   ${xpath}
 
 Input Text And Highlight
-    [Arguments]                                     ${xpath}    ${value}   
+    [Arguments]                                     ${xpath}    ${value}
     Set Selenium Timeout  60s
-    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}    
+    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}
     SeleniumLibrary.Input Text                      ${xpath}    ${value}
-   
+
 Input Password And Highlight
-    [Arguments]                                     ${xpath}    ${value}  
-    Set Selenium Timeout  60s 
-    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}  
+    [Arguments]                                     ${xpath}    ${value}
+    Set Selenium Timeout  60s
+    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}
     SeleniumLibrary.Input Password                  ${xpath}    ${value}
 
 Wait Until Element Is Visible And Highlight
-    [Arguments]                                     ${xpath}   
+    [Arguments]                                     ${xpath}
     Set Selenium Timeout  60s
-    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}   
+    SeleniumLibrary.Wait Until Element Is Visible   ${xpath}
 
 Put into view and click
     [Arguments]                             ${xpath}
