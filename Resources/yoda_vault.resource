@@ -10,7 +10,7 @@ Verify Vault Submission is Unpublished
     Select vault research folder                      ${Timestamp}
     ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //a[contains(text(), "research-tqs${Timestamp}")]
-    WHILE    ${status} == False
+    WHILE    not ${status}
         Reload Page
         ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
         ...                                               //a[contains(text(), "research-tqs${Timestamp}")]

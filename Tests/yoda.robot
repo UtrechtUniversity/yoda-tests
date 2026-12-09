@@ -15,7 +15,6 @@ Test Setup          TestSetup
 Test Teardown       SeleniumLibrary.Close browser
 
 
-
 *** Variables ***
 ${URL}                      about:blank
 ${BROWSER}                  Firefox
@@ -30,13 +29,6 @@ ${groupmanager_id}          groupmanager
 ${test_main_category}       test-automation
 ${test_subcategory}         tqstestsubcat
 
-*** Keywords ***
-TestSetup
-    # ${options}                              Get Browser Options
-    # Create Webdriver                        ${BROWSER}                  options=${options}
-    Create Webdriver                        ${BROWSER}
-    SeleniumLibrary.Go To                   ${URL}
-    maximize browser window
 
 *** Test Cases ***
 Publication Flow Regression Test
@@ -53,7 +45,6 @@ Publication Flow Regression Test
     ...    As a researcher, try to copy a Datapackage to a Locked Research Space.
     ...    Then Unlock the Research Space and copy Datapackage.
     ...    The First Research Space selected needs to have at least status accepted or else there is no vault
-    [Tags]                                            yoda
 
     Functional Admin Creates Group, Adds Users And Roles
     ...                                               ${admin_user_mail}
@@ -129,7 +120,6 @@ Second Publication Flow Regression Test
     ...    Status in Vault group is Unpublished. Researcher Submits for publication. Status Vault group is Submitted
     ...    for publication. Data Manager Approves Publication. Status is Approved for publication And Then Published.
     ...    Researcher opens Published Data Package. As Datamanager, check statistics. View Statistics As Researcher
-    [Tags]                                            yoda
 
     Functional Admin Creates Simple Research Group
     ...                                               ${admin_user_mail}
@@ -207,8 +197,6 @@ Second Publication Flow Regression Test
     ...                                               ${timestamp}secondversion
 
 Metadata Form Default-3 Regression Test
-    [Tags]                                            yoda
-
     Functional Admin Creates Simple Research Group
     ...                                               ${admin_user_mail}
     ...                                               ${admin_user_id}
@@ -225,8 +213,6 @@ Metadata Form Default-3 Regression Test
     ...                                               ${timestamp}default-3
 
 Metadata Form epos-msl-0 Regression Test
-    [Tags]                                            yoda
-
     Functional Admin Creates Simple Research Group
     ...                                               ${admin_user_mail}
     ...                                               ${admin_user_id}
@@ -244,8 +230,6 @@ Metadata Form epos-msl-0 Regression Test
 
 Check Banner, Theme And Terms And Conditions
     [Documentation]    As an administrator, check if you can edit banners, themes and terms and conditions.
-    [Tags]                                            yoda
-
     Login Local Yoda                                        ${admin_user_mail}                 ${admin_user_id}
     Go to admin menu
     Create and verify Banner
@@ -258,16 +242,12 @@ Check Banner, Theme And Terms And Conditions
 
 Check If Researcher Has No Admin Rights
     [Documentation]    Check if a researcher had no admin rights
-    [Tags]                                            yoda
-
     Login Local Yoda                                        ${researcher_mail}                 ${researcher_id}
     Verify Admin Menu Is Not Visible
     Logout Yoda
 
 Functional Admin Creates And Deletes Research Group
     [Documentation]    As a group manager, create and delete a research group.
-    [Tags]                                            yoda
-
     ${timestamp: str}                                 DateTime.Get Current Date          result_format=%Y%m%d%H%M%S
     Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
     Go to group manager menu
@@ -278,9 +258,16 @@ Functional Admin Creates And Deletes Research Group
 
 Check GoCommands
     [Documentation]    As a researcher, navigate to data transfer page and evaluate GoCommands parameters.
-    [Tags]                                            yoda
-
     Login Local Yoda                                        ${researcher_mail}                 ${researcher_id}
     Go to Data Transfer
     Check GoCommands Data
     Download And Check YAML File
+
+
+*** Keywords ***
+TestSetup
+    # ${options}                              Get Browser Options
+    # Create Webdriver                        ${BROWSER}                  options=${options}
+    Create Webdriver                        ${BROWSER}
+    SeleniumLibrary.Go To                   ${URL}
+    maximize browser window

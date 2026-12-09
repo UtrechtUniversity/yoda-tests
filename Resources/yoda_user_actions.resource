@@ -129,7 +129,7 @@ Researcher Verifies New Version Of Data Package
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Go to Notifications
     Click Element And Highlight
-    ...                                               //p[contains(text(), "Data package published")]/../../small[contains(text(), "research-tqs${Timestamp}")][1]
+    ...                                               //p[contains(text(), "Data package published")]/../../small[contains(text(), "research-tqs${timestamp}")][1]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Published")]
     # Verify there are ≥ 2 rows in the versions table
     ${version_rows: int}=                             Get Element Count
@@ -173,7 +173,7 @@ Researcher Copies Datapackage From Vault To Research Space
     Logout Yoda
 
 Researcher Sorts And Clears Notifications
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail}                 ${researcher_id}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Go to Notifications
     Click Element And Highlight                       //button[contains(text(), 'Sort order')]
@@ -186,7 +186,7 @@ Researcher Sorts And Clears Notifications
     Logout Yoda
 
 Data Manager Sorts And Clears Notifications
-    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
+    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
     Go to Notifications
     Click Element And Highlight                       //button[contains(text(), 'Sort order')]
@@ -231,7 +231,7 @@ Check GoCommands Data
 
 Wait For Downloaded File
     [Arguments]                                       ${file_name}                       ${timeout}=30s
-    ${downloaded_file: str}=                          Set Variable                       ${DOWNLOAD_DIR}/${file_name}
+    ${downloaded_file: str}=                          VAR                       ${DOWNLOAD_DIR}/${file_name}
     Wait Until Created                                ${downloaded_file}                 ${timeout}
     Wait Until Keyword Succeeds                       ${timeout}                         1s                       File Should Not Be Empty                          ${downloaded_file}
     RETURN                                            ${downloaded_file}

@@ -25,6 +25,11 @@ ignore = [
     "ANN03",
     "COM06",
     "NAME18",
+    "LEN34",
+    "LEN28",
+    "DEPR05",
+    "VAR05",
+    "VAR07",
 ]
 
 [tool.robocop.format]

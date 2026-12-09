@@ -122,7 +122,7 @@ Select vault research folder
         ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
         ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
     END
-    ${folder_link: str}                               Set Variable                       (//a[contains(@href, '?dir=')])[last()]
+    ${folder_link: str}                               VAR                       (//a[contains(@href, '?dir=')])[last()]
     Click Element And Highlight                       ${folder_link}
 
 Select Vault Folder
@@ -130,12 +130,12 @@ Select Vault Folder
 
 Sort Notifications To Oldest On Top
     ${time_elements: list}                            Get WebElements                    ${time_locator}
-    ${timestamps_list: list}                          Create List
+    ${timestamps_list: list}                          VAR
     FOR    ${element}    IN    @{time_elements}
         ${text: str}                                      Get Text                           ${element}
         Append To List                                    ${timestamps_list}                 ${text}
     END
-    ${datetime_list: list}                            Create List
+    ${datetime_list: list}                            VAR
     FOR    ${ts}    IN    @{timestamps_list}
         ${dt: datetime}                                   Convert Date                       ${ts}                    result_format=datetime                            date_format=%Y-%m-%d %H:%M
         Append To List                                    ${datetime_list}                   ${dt}
@@ -420,7 +420,7 @@ Check color of warning banner
 
 Verify Publication Terms
     ${calendar_date: str}                             DateTime.Get Current Date   result_format=%d/%m/%Y
-    ${testterms: str}                                 Set Variable                       <h2>This is a Publication Terms Test executed On ${calendar_date}</h2>
+    ${testterms: str}                                 VAR                       <h2>This is a Publication Terms Test executed On ${calendar_date}</h2>
     Input Text And Highlight                          //textarea[@id="admin-publication-terms"]                   ${testterms}${MULTILINE_TERMS_ESPECIAL}
     Put into view and click                           //button[@id="admin-set-terms"]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Publication terms updated successfully.")]]

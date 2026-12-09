@@ -13,6 +13,7 @@ Library     SeleniumLibrary
 ${timestamp}    ${EMPTY}
 ${ELEMENT_TIMEOUT}    10s
 
+
 *** Keywords ***
 Run Suite Initialization
     # suite.Setup
@@ -47,7 +48,6 @@ Put into view and click
     Wait Until Element Is Visible           ${xpath}
     ${x: int}=                              Get Horizontal Position     ${xpath}
     ${y: int}=                              Get Vertical Position       ${xpath}
-    # ${y}=                                   Set Variable                ${${y}-${500}}
     Execute Javascript                      window.scrollTo(${x}, ${${y}-${500}})
     sleep  5
     Click Element                           ${xpath}
