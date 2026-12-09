@@ -31,7 +31,7 @@ Fill In Default-3 Metadata Form
     # This is a check to empty metadata form if partially filled in
     ${empty: bool}                                     Run Keyword And Return Status                               Element Should Be Visible
     ...                                               //button[contains(text(), "Delete all metadata")]
-    IF    $empty == True
+    IF    $empty
         Click Element And Highlight                       //button[contains(text(), "Delete all metadata")]
         Click Element And Highlight                       //button[contains(text(), "Yes, delete all metadata!")]
     END
@@ -133,7 +133,7 @@ Fill In epos-msl-0 Metadata Form
     # This is a check to empty metadata form if partially filled in
     ${empty: bool}                                    Run Keyword And Return Status                               Element Should Be Visible
     ...                                               //button[contains(text(), "Delete all metadata")]
-    IF    $empty == True
+    IF    $empty
         Click Element And Highlight                       //button[contains(text(), "Delete all metadata")]
         Click Element And Highlight                       //button[contains(text(), "Yes, delete all metadata!")]
     END

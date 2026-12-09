@@ -103,7 +103,7 @@ Select Research Folder
     Sleep                                             5s
     ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
     ...                                               //a[contains(text(), "research-tqs${Timestamp}")]
-    WHILE    ${status} == False    limit=10 minutes
+    WHILE    not ${status}         limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
         sleep                                             5s
         ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
@@ -116,7 +116,7 @@ Select vault research folder
     Sleep                                             5s
     ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
     ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
-    WHILE    ${status} == False    limit=10 minutes
+    WHILE    not ${status}         limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
         Sleep                                             5s
         ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
@@ -154,7 +154,7 @@ Copy Datapackage To Research Space
     Click Element And Highlight                       //a[contains(text(), "Copy datapackage to research space")]
     ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //a[@data-path="/research-tqs${timestamp}"]
-    WHILE    ${status} == False    limit=10 minutes
+    WHILE    not ${status}         limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
         Sleep                                             5s
         ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
@@ -168,7 +168,7 @@ Verify Research Space Is Unlocked
     Click Element And Highlight                       //a[contains(text(), "Go to research")]
     ${locked: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //span[contains(text(), "Locked")]
-    IF    ${locked} == True
+    IF    ${locked}
         Click Element And Highlight                       ${clickable_button_actionmenu}
         Click Element And Highlight                       //a[@class="dropdown-item action-unlock"]
     END
@@ -179,7 +179,7 @@ Verify Datapackage Copied
     Click Element And Highlight                       //a[contains(text(), "Go to research area")]
     ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //a[contains(@data-path, "/research-tqs${timestamp}/research-tqs")]
-    WHILE    ${status} == False    limit=10 minutes
+    WHILE    not ${status}         limit=10 minutes
         Reload Page
         Sleep                                             5s
         ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
@@ -192,7 +192,7 @@ Verify Datapackage Locked
     Click Element And Highlight                       //a[contains(text(), "Copy datapackage to research space")]
     ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //a[contains(@href,"?dir=%2Fresearch-tqs${timestamp}")]
-    WHILE    ${status} == False    limit=10 minutes
+    WHILE    not ${status}         limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
         ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
         ...                                               //a[contains(@href,"?dir=%2Fresearch-tqs${timestamp}")]
@@ -244,12 +244,12 @@ Access Metadata Form
 
 Lock Research Space
     ${submitted: bool}                                Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight       //span[contains(text(), "Submitted")]
-    IF    ${submitted} == True
+    IF    $submitted
         Click Element And Highlight                       ${clickable_button_actionmenu}
         Click Element And Highlight                       //a[@class="dropdown-item action-unsubmit"]
     END
     ${locked: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight       //span[contains(text(), "Locked")]
-    IF    ${locked} == True
+    IF    $locked
         Click Element And Highlight                       ${clickable_button_actionmenu}
         Click Element And Highlight                       //a[@class="dropdown-item action-unlock"]
     END
@@ -289,7 +289,7 @@ Submit For Publication
     [Arguments]                                       ${Timestamp}
     ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //p[contains(text(), "Data package secured in vault")]/../../small[contains(text(), "research-tqs${Timestamp}")][1]
-    WHILE    ${status} == False    limit=3 minutes
+    WHILE    not ${status}         limit=3 minutes
         Reload Page
         Sleep                                             5s
         ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
@@ -325,7 +325,7 @@ Approve and publish
     Click Element And Highlight                       //a[contains(text(), "Approve for publication")]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Approved for publication")]
     ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible      //span[contains(text(), "Published")]
-    WHILE    ${status} == False    limit=3 minutes
+    WHILE    not ${status}         limit=3 minutes
         Reload Page
         Sleep                                             10s
         ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
@@ -341,7 +341,7 @@ Approve and publish
 #    Click Element And Highlight    //a[contains(text(), "Approve for publication")]
 #    Wait Until Element Is Visible And Highlight    //span[contains(text(), "Approved for publication")]
 #    ${status}    Run Keyword And Return Status    Wait Until Element Is Visible And Highlight    //span[contains(text(), "Published")]
-#    WHILE    ${status} == False    limit=10 minutes
+#    WHILE    not ${status}         limit=10 minutes
 #    Reload Page
 #    Sleep    10s
 #    ${status}    Run Keyword And Return Status    Element Should Be Visible
