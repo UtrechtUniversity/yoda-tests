@@ -3,7 +3,6 @@ Documentation       Yoda testautomation
 
 Library             DateTime
 # Resource            ../../../Common/Suite/suite.resource
-Resource            ../../../Common/Web/browser.resource
 Resource            ../Resources/_generic_yoda.resource
 Resource            ../Resources/yoda_group.resource
 Resource            ../Resources/yoda_login.resource
