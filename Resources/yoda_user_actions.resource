@@ -7,8 +7,7 @@ Resource    ./yoda_navigation.resource
 
 *** Variables ***
 ${gocommands}      //a[@href="#Gocommands"]
-#Insert your download directory without C:
-${DOWNLOAD_DIR}    /home/claire/Downloads
+${DOWNLOAD_DIR}    %{HOME}${/}Downloads
 
 
 *** Keywords ***
