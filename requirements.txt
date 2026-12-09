@@ -1,3 +1,4 @@
 robotframework==7.5
 robotframework-pythonlibcore==4.6.0
 robotframework-seleniumlibrary==6.9.0
+robotframework-robocop==9.5.1
