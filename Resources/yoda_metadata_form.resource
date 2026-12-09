@@ -24,14 +24,14 @@ Fill In Date Field
     END
 
 Fill In Default-3 Metadata Form
-    ${day}                                            DateTime.Get Current Date    result_format=%d
-    ${month}                                          DateTime.Get Current Date    result_format=%m
-    ${current_year}                                   DateTime.Get Current Date    result_format=%Y
-    ${next_year}                                      DateTime.Get Current Date    result_format=%Y  increment=+365 days
+    ${day: str}                                       DateTime.Get Current Date    result_format=%d
+    ${month: str}                                     DateTime.Get Current Date    result_format=%m
+    ${current_year: str}                              DateTime.Get Current Date    result_format=%Y
+    ${next_year: str}                                 DateTime.Get Current Date    result_format=%Y  increment=+365 days
     # This is a check to empty metadata form if partially filled in
-    ${empty}                                          Run Keyword And Return Status                               Element Should Be Visible
+    ${empty: bool}                                     Run Keyword And Return Status                               Element Should Be Visible
     ...                                               //button[contains(text(), "Delete all metadata")]
-    IF    ${empty} == True
+    IF    $empty == True
         Click Element And Highlight                       //button[contains(text(), "Delete all metadata")]
         Click Element And Highlight                       //button[contains(text(), "Yes, delete all metadata!")]
     END
@@ -43,7 +43,7 @@ Fill In Default-3 Metadata Form
     Click Element And Highlight                       //legend[contains(text(), "Discipline")]/..//div/*/input[@id="react-select-2-input"]
     Click Element And Highlight                       //div[@id="react-select-2-option-38"]
     # Version
-    ${version}                                        Get Text                           //footer/div/p[@class="text-muted"]
+    ${version: str}                                   Get Text                           //footer/div/p[@class="text-muted"]
     Input Text And Highlight                          //input[@id="yoda_Version"]        ${version}
     # Collection process
     Click Element And Highlight                       //input[@id="yoda_Collected_Start_Date"]
@@ -126,14 +126,14 @@ Fill In Default-3 Metadata Form
     Click Element And Highlight                       //a[@title="Close metadata form"]
 
 Fill In epos-msl-0 Metadata Form
-    ${day}                                            DateTime.Get Current Date    result_format=%d
-    ${month}                                          DateTime.Get Current Date    result_format=%m
-    ${current_year}                                   DateTime.Get Current Date    result_format=%Y
-    ${next_year}                                      DateTime.Get Current Date    result_format=%Y  increment=+365 days
+    ${day: str}                                       DateTime.Get Current Date    result_format=%d
+    ${month: str}                                     DateTime.Get Current Date    result_format=%m
+    ${current_year: str}                              DateTime.Get Current Date    result_format=%Y
+    ${next_year: str}                                 DateTime.Get Current Date    result_format=%Y  increment=+365 days
     # This is a check to empty metadata form if partially filled in
-    ${empty}                                          Run Keyword And Return Status                               Element Should Be Visible
+    ${empty: bool}                                    Run Keyword And Return Status                               Element Should Be Visible
     ...                                               //button[contains(text(), "Delete all metadata")]
-    IF    ${empty} == True
+    IF    $empty == True
         Click Element And Highlight                       //button[contains(text(), "Delete all metadata")]
         Click Element And Highlight                       //button[contains(text(), "Yes, delete all metadata!")]
     END
@@ -148,7 +148,7 @@ Fill In epos-msl-0 Metadata Form
     Click Element And Highlight                       //input[@id="react-select-3-input"]
     Click Element And Highlight                       //div[@id="react-select-3-option-10"]
     # Version
-    ${version}                                        Get Text                           //footer/div/p[@class="text-muted"]
+    ${version: str}                                   Get Text                           //footer/div/p[@class="text-muted"]
     Input Text And Highlight                          //input[@id="yoda_Version"]        ${version}
     # Collection period
     Click Element And Highlight                       //input[@id="yoda_Collected_Start_Date"]

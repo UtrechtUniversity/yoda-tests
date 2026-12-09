@@ -16,7 +16,7 @@ ${ELEMENT_TIMEOUT}    10s
 *** Keywords ***
 Run Suite Initialization
     # suite.Setup
-    ${calendar_date}                  DateTime.Get Current Date   result_format=%Y%m%d%H%M%S
+    ${calendar_date: str}             DateTime.Get Current Date   result_format=%Y%m%d%H%M%S
     Set Suite Variable                ${timestamp}    ${calendar_date}
 
 Click Element And Highlight
@@ -45,8 +45,8 @@ Wait Until Element Is Visible And Highlight
 Put into view and click
     [Arguments]                             ${xpath}
     Wait Until Element Is Visible           ${xpath}
-    ${x}=                                   Get Horizontal Position     ${xpath}
-    ${y}=                                   Get Vertical Position       ${xpath}
+    ${x: int}=                              Get Horizontal Position     ${xpath}
+    ${y: int}=                              Get Vertical Position       ${xpath}
     # ${y}=                                   Set Variable                ${${y}-${500}}
     Execute Javascript                      window.scrollTo(${x}, ${${y}-${500}})
     sleep  5
@@ -55,8 +55,8 @@ Put into view and click
 Put into view and input text
     [Arguments]                             ${xpath}  ${value}
     Wait Until Element Is Visible           ${xpath}
-    ${x}=                                   Get Horizontal Position     ${xpath}
-    ${y}=                                   Get Vertical Position       ${xpath}
+    ${x: int}=                              Get Horizontal Position     ${xpath}
+    ${y: int}=                              Get Vertical Position       ${xpath}
     Execute Javascript                      window.scrollTo(${x}, ${${y}-${500}})
     sleep  5
     SeleniumLibrary.Input Text              ${xpath}  ${value}

@@ -101,12 +101,12 @@ Select Research Folder
     [Arguments]                                       ${Timestamp}
     Click Element And Highlight                       //a[@href="/research/browse"]
     Sleep                                             5s
-    ${status}                                         Run Keyword And Return Status                               Element Should Be Visible
+    ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
     ...                                               //a[contains(text(), "research-tqs${Timestamp}")]
     WHILE    ${status} == False    limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
         sleep                                             5s
-        ${status}                                         Run Keyword And Return Status                               Element Should Be Visible
+        ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
         ...                                               //a[contains(text(), "research-tqs${Timestamp}")]
     END
     Click Element And Highlight                       //a[contains(text(), "research-tqs${Timestamp}")]
@@ -114,33 +114,33 @@ Select Research Folder
 Select vault research folder
     [Arguments]                                       ${Timestamp}
     Sleep                                             5s
-    ${status}                                         Run Keyword And Return Status                               Element Should Be Visible
+    ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
     ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
     WHILE    ${status} == False    limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
         Sleep                                             5s
-        ${status}                                         Run Keyword And Return Status                               Element Should Be Visible
+        ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
         ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
     END
-    ${folder_link}                                    Set Variable                       (//a[contains(@href, '?dir=')])[last()]
+    ${folder_link: str}                               Set Variable                       (//a[contains(@href, '?dir=')])[last()]
     Click Element And Highlight                       ${folder_link}
 
 Select Vault Folder
     Click Element And Highlight                       //a[starts-with(@data-path, "/vault-tqs")]
 
 Sort Notifications To Oldest On Top
-    ${time_elements}                                  Get WebElements                    ${time_locator}
-    ${timestamps_list}                                Create List
+    ${time_elements: list}                            Get WebElements                    ${time_locator}
+    ${timestamps_list: list}                          Create List
     FOR    ${element}    IN    @{time_elements}
-        ${text}                                           Get Text                           ${element}
+        ${text: str}                                      Get Text                           ${element}
         Append To List                                    ${timestamps_list}                 ${text}
     END
-    ${datetime_list}                                  Create List
+    ${datetime_list: list}                            Create List
     FOR    ${ts}    IN    @{timestamps_list}
-        ${dt}                                             Convert Date                       ${ts}                    result_format=datetime                            date_format=%Y-%m-%d %H:%M
+        ${dt: datetime}                                   Convert Date                       ${ts}                    result_format=datetime                            date_format=%Y-%m-%d %H:%M
         Append To List                                    ${datetime_list}                   ${dt}
     END
-    ${sorted_list}                                    Copy List                          ${datetime_list}
+    ${sorted_list: list}                              Copy List                          ${datetime_list}
     Sort List                                         ${sorted_list}  # Sort List for Datetime objects are sorted from earliest to latest (oldest first).
     Log                                               Actual timestamps: ${datetime_list}
     Log To Console                                    Actual timestamps:\n${datetime_list}
@@ -152,12 +152,12 @@ Copy Datapackage To Research Space
     [Arguments]                                       ${timestamp}
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Copy datapackage to research space")]
-    ${status}                                         Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
+    ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //a[@data-path="/research-tqs${timestamp}"]
     WHILE    ${status} == False    limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
         Sleep                                             5s
-        ${status}                                         Run Keyword And Return Status                               Element Should Be Visible
+        ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
         ...                                               //a[@data-path="/research-tqs${timestamp}"]
     END
     Click Element And Highlight                       //a[@data-path="/research-tqs${timestamp}"]
@@ -166,7 +166,7 @@ Copy Datapackage To Research Space
 
 Verify Research Space Is Unlocked
     Click Element And Highlight                       //a[contains(text(), "Go to research")]
-    ${locked}                                         Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
+    ${locked: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //span[contains(text(), "Locked")]
     IF    ${locked} == True
         Click Element And Highlight                       ${clickable_button_actionmenu}
@@ -177,12 +177,12 @@ Verify Research Space Is Unlocked
 Verify Datapackage Copied
     [Arguments]                                       ${timestamp}
     Click Element And Highlight                       //a[contains(text(), "Go to research area")]
-    ${status}                                         Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
+    ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //a[contains(@data-path, "/research-tqs${timestamp}/research-tqs")]
     WHILE    ${status} == False    limit=10 minutes
         Reload Page
         Sleep                                             5s
-        ${status}                                         Run Keyword And Return Status                               Element Should Be Visible
+        ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
         ...                                               //a[contains(@data-path, "/research-tqs${timestamp}/research-tqs")]
     END
 
@@ -190,11 +190,11 @@ Verify Datapackage Locked
     [Arguments]                                       ${timestamp}
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Copy datapackage to research space")]
-    ${status}                                         Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
+    ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //a[contains(@href,"?dir=%2Fresearch-tqs${timestamp}")]
     WHILE    ${status} == False    limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
-        ${status}                                         Run Keyword And Return Status                               Element Should Be Visible
+        ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
         ...                                               //a[contains(@href,"?dir=%2Fresearch-tqs${timestamp}")]
     END
     Click Element And Highlight                       //a[contains(@href,"?dir=%2Fresearch-tqs${timestamp}")]
@@ -214,9 +214,9 @@ Delete Copied Datapackage
 
 Upload File
     Click Element And Highlight                       //button[@id="uploadMenu"]
-    ${path_to_file}                                   Join Path                          ${EXECDIR}               ${SUITE SOURCE}          ..                       ..                       Data                     yoda-metadata.json
+    ${path_to_file: str}                              Join Path                          ${EXECDIR}               ${SUITE SOURCE}          ..                       ..                       Data                     yoda-metadata.json
     Choose File                                       //a[@class="dropdown-item upload-file"]//input              ${path_to_file}
-    ${file}                                           Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight       //div[contains(text(), "Upload paused")]
+    ${file: bool}                                     Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight       //div[contains(text(), "Upload paused")]
     IF    ${file}
         Click Element And Highlight                       //button[contains(text(), "Yes")]
     END
@@ -243,12 +243,12 @@ Access Metadata Form
     Wait Until Element Is Visible And Highlight       (//label[contains(text(), "Title")])[1]
 
 Lock Research Space
-    ${submitted}                                      Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight       //span[contains(text(), "Submitted")]
+    ${submitted: bool}                                Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight       //span[contains(text(), "Submitted")]
     IF    ${submitted} == True
         Click Element And Highlight                       ${clickable_button_actionmenu}
         Click Element And Highlight                       //a[@class="dropdown-item action-unsubmit"]
     END
-    ${locked}                                         Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight       //span[contains(text(), "Locked")]
+    ${locked: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight       //span[contains(text(), "Locked")]
     IF    ${locked} == True
         Click Element And Highlight                       ${clickable_button_actionmenu}
         Click Element And Highlight                       //a[@class="dropdown-item action-unlock"]
@@ -287,12 +287,12 @@ Data Manager Accepts Submission
 
 Submit For Publication
     [Arguments]                                       ${Timestamp}
-    ${status}                                         Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
+    ${status: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible And Highlight
     ...                                               //p[contains(text(), "Data package secured in vault")]/../../small[contains(text(), "research-tqs${Timestamp}")][1]
     WHILE    ${status} == False    limit=3 minutes
         Reload Page
         Sleep                                             5s
-        ${status}                                         Run Keyword And Return Status                               Element Should Be Visible
+        ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
         ...                                               //p[contains(text(), "Data package secured in vault")]/../../small[contains(text(), "research-tqs${Timestamp}")][1]
     END
     # Sleep                                             15
@@ -303,7 +303,7 @@ Submit For Publication
     Click Element And Highlight                       //a[contains(text(), "Submit for publication")]
     Wait Until Element Is Visible And Highlight       //label[contains(text(), "New publication")]
     # This If checks if there are existing publications
-    ${exists}                                         Run Keyword And Return Status                               Wait Until Element Is Visible
+    ${exists: bool}                                   Run Keyword And Return Status                               Wait Until Element Is Visible
     ...                                               //input[@id="previousVersion1"]                             timeout=10s
     IF    ${exists}
         Scroll Element Into View                          //input[@id="previousVersion1"]
@@ -324,11 +324,11 @@ Approve and publish
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Approve for publication")]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Approved for publication")]
-    ${status}                                         Run Keyword And Return Status                               Element Should Be Visible      //span[contains(text(), "Published")]
+    ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible      //span[contains(text(), "Published")]
     WHILE    ${status} == False    limit=3 minutes
         Reload Page
         Sleep                                             10s
-        ${status}                                         Run Keyword And Return Status                               Element Should Be Visible
+        ${status: bool}                                   Run Keyword And Return Status                               Element Should Be Visible
         ...                                               //span[contains(text(), "Published")]
     END
 
@@ -402,25 +402,25 @@ Select theme
 
 Check theme color of button
     [Arguments]                                       ${themecolor}
-    ${color}                                          Execute JavaScript
+    ${color: str}                                     Execute JavaScript
     ...                                               return window.getComputedStyle(document.querySelector('#admin-set-theme')).getPropertyValue('--bs-btn-bg').trim();
     Should Be Equal                                   /${color}                          ${themecolor}
 
 Check color of danger banner
     [Arguments]                                       ${bannercolor}
-    ${color}                                          Execute JavaScript
+    ${color: str}                                     Execute JavaScript
     ...                                               return window.getComputedStyle(document.querySelector('div[role="alert"]')).getPropertyValue('--bs-danger').trim();
     Should Be Equal                                   /${color}                          ${bannercolor}
 
 Check color of warning banner
     [Arguments]                                       ${bannercolor}
-    ${color}                                          Execute JavaScript
+    ${color: str}                                     Execute JavaScript
     ...                                               return window.getComputedStyle(document.querySelector('div[role="alert"]')).getPropertyValue('--bs-warning').trim();
     Should Be Equal                                   /${color}                          ${bannercolor}
 
 Verify Publication Terms
-    ${calendar_date}                                  DateTime.Get Current Date   result_format=%d/%m/%Y
-    ${testterms}                                      Set Variable                       <h2>This is a Publication Terms Test executed On ${calendar_date}</h2>
+    ${calendar_date: str}                             DateTime.Get Current Date   result_format=%d/%m/%Y
+    ${testterms: str}                                 Set Variable                       <h2>This is a Publication Terms Test executed On ${calendar_date}</h2>
     Input Text And Highlight                          //textarea[@id="admin-publication-terms"]                   ${testterms}${MULTILINE_TERMS_ESPECIAL}
     Put into view and click                           //button[@id="admin-set-terms"]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Publication terms updated successfully.")]]

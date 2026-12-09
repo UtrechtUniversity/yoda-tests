@@ -132,7 +132,7 @@ Researcher Verifies New Version Of Data Package
     ...                                               //p[contains(text(), "Data package published")]/../../small[contains(text(), "research-tqs${Timestamp}")][1]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Published")]
     # Verify there are ≥ 2 rows in the versions table
-    ${version_rows}=                                  Get Element Count
+    ${version_rows: int}=                             Get Element Count
     ...                                               //div[contains(@class, 'version')]//table[contains(@class, 'table')]//tbody/tr
     Should Be True                                    ${version_rows} >= 2
     ...                                               msg=Expected at least 2 versions in the table, but found ${version_rows}
@@ -217,21 +217,21 @@ Check GoCommands Data
     Click Element And Highlight                       ${gocommands}
     # We check the value of "irods_host:" is not empty
     Wait Until Element Is Visible And Highlight       //span[text()="irods_host:"]
-    ${valuehost}=                                     Get Text                           //span[text()="irods_host:"]/following-sibling::span
-    ${valuehost_stripped}=                            Strip String                       ${valuehost}
+    ${valuehost: str}                                 Get Text                           //span[text()="irods_host:"]/following-sibling::span
+    ${valuehost_stripped: str}=                       Strip String                       ${valuehost}
     Should Not Be Empty                               ${valuehost_stripped}              irods_host: has no value!
     # We check the value of irods_user_name: matches the currently logged in user’s name
-    ${value_irods_user}=                              Get Text                           //span[text()="irods_user_name:"]/following-sibling::span
-    ${value_irods_user_stripped}=                     Strip String                       ${value_irods_user}
+    ${value_irods_user: str}=                         Get Text                           //span[text()="irods_user_name:"]/following-sibling::span
+    ${value_irods_user_stripped: str}=                Strip String                       ${value_irods_user}
     # The value has inverted commas. We remove them before comparison.
-    ${value_irods_user_clean}=                        Replace String                     ${value_irods_user_stripped}                      "                        ${EMPTY}
-    ${user}=                                          Get Text                           //button[@id="userDropdown"]
-    ${user_stripped}=                                 Strip String                       ${user}
+    ${value_irods_user_clean: str}=                   Replace String                     ${value_irods_user_stripped}                      "                        ${EMPTY}
+    ${user: str}=                                     Get Text                           //button[@id="userDropdown"]
+    ${user_stripped: str}=                            Strip String                       ${user}
     Should Be Equal As Strings                        ${value_irods_user_clean}          ${user_stripped}
 
 Wait For Downloaded File
     [Arguments]                                       ${file_name}                       ${timeout}=30s
-    ${downloaded_file}=                               Set Variable                       ${DOWNLOAD_DIR}/${file_name}
+    ${downloaded_file: str}=                          Set Variable                       ${DOWNLOAD_DIR}/${file_name}
     Wait Until Created                                ${downloaded_file}                 ${timeout}
     Wait Until Keyword Succeeds                       ${timeout}                         1s                       File Should Not Be Empty                          ${downloaded_file}
     RETURN                                            ${downloaded_file}
@@ -239,35 +239,35 @@ Wait For Downloaded File
 Get Latest Downloaded File
     [Arguments]                                       ${pattern}=*                       ${timeout}=30s
     Wait Until Keyword Succeeds                       ${timeout}                         1s                       Latest Downloaded File Should Exist               ${pattern}
-    ${files}=                                         List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
+    ${files: list}=                                   List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
     Sort List                                         ${files}
-    ${latest_file}=                                   Get From List                      ${files}                 -1
+    ${latest_file: str}=                              Get From List                      ${files}                 -1
     RETURN                                            ${DOWNLOAD_DIR}/${latest_file}
 
 Latest Downloaded File Should Exist
     [Arguments]                                       ${pattern}=*
-    ${files}=                                         List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
+    ${files: str}=                                    List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
     Should Not Be Empty                               ${files}
 
 Read Downloaded Text File
     [Arguments]                                       ${file_name}                       ${timeout}=30s
-    ${downloaded_file}=                               Wait For Downloaded File           ${file_name}             ${timeout}
-    ${content}=                                       Get File                           ${downloaded_file}
+    ${downloaded_file: str}=                          Wait For Downloaded File           ${file_name}             ${timeout}
+    ${content: str}=                                  Get File                           ${downloaded_file}
     RETURN                                            ${content}
 
 Read Latest Downloaded Text File
     [Arguments]                                       ${pattern}=*                       ${timeout}=30s
-    ${downloaded_file}=                               Get Latest Downloaded File         ${pattern}               ${timeout}
-    ${content}=                                       Get File                           ${downloaded_file}
+    ${downloaded_file: str}=                          Get Latest Downloaded File         ${pattern}               ${timeout}
+    ${content: str}=                                  Get File                           ${downloaded_file}
     RETURN                                            ${content}
 
 List Downloaded Files
-    ${files}=                                         List Files In Directory            ${DOWNLOAD_DIR}
+    ${files: list}=                                   List Files In Directory            ${DOWNLOAD_DIR}
     Log Many                                          ${files}
 
 Delete Downloaded Files
     [Arguments]                                       ${pattern}=*
-    ${files}=                                         List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
+    ${files: list}=                                   List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
     FOR    ${file}    IN    @{files}
         Remove File                                       ${DOWNLOAD_DIR}/${file}
     END
@@ -275,8 +275,8 @@ Delete Downloaded Files
 Download And Check YAML File
     Delete Downloaded Files                           config*.yml
     Click Element And Highlight                       //button[@id="download-button2"]
-    ${yaml_file}=                                     Get Latest Downloaded File         config*.yml              30s
-    ${yaml_text}=                                     Get File                           ${yaml_file}
+    ${yaml_file: str}=                                Get Latest Downloaded File         config*.yml              30s
+    ${yaml_text: str}=                                Get File                           ${yaml_file}
     List Downloaded Files
     Log                                               ${yaml_text}
     Should Contain                                    ${yaml_text}                       irods_host:
@@ -285,8 +285,8 @@ Download And Check YAML File
 Download And Check CSV File
     Delete Downloaded Files                           *.csv
     Put into view and click                           //button[@id="export-statistics"]
-    ${csv_file}=                                      Get Latest Downloaded File         *.csv                    30s
-    ${csv_text}=                                      Get File                           ${csv_file}
+    ${csv_file: str}=                                 Get Latest Downloaded File         *.csv                    30s
+    ${csv_text: str}=                                 Get File                           ${csv_file}
     List Downloaded Files
     Log                                               ${csv_text}
     Should Contain                                    ${csv_text}                        category

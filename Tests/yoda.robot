@@ -269,8 +269,8 @@ Functional Admin Creates And Deletes Research Group
     [Documentation]    As a group manager, create and delete a research group.
     [Tags]                                            yoda
 
-    ${timestamp}                                      DateTime.Get Current Date          result_format=%Y%m%d%H%M%S
-    Login Local Yoda                                        ${admin_user_mail}                 ${admin_user_id}
+    ${timestamp: str}                                 DateTime.Get Current Date          result_format=%Y%m%d%H%M%S
+    Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
     Go to group manager menu
     Create Group                                      research-                          ${test_main_category}    ${test_subcategory}      ${timestamp}             default-3
     Add User To Group                                 researcher                         ${researcher_mail}       research-tqs${timestamp}
