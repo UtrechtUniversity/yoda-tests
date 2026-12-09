@@ -1,0 +1,5 @@
+venv
+*.html
+*.xml
+*.png
+__pycache__
