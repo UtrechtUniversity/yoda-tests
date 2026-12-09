@@ -195,7 +195,7 @@ Fill In epos-msl-0 Metadata Form
     Click Element And Highlight                       //input[@id="react-select-8-input"]
     Click Element And Highlight                       //div[contains(text(), "Public")]
     # Creator - Given Name
-    Put into view and input text                      //input[@id="yoda_Creator_0_Name_Given_Name"]              test 
+    Put into view and input text                      //input[@id="yoda_Creator_0_Name_Given_Name"]              test
     # Creator - Family Name
     Input Text And Highlight                          //input[@id="yoda_Creator_0_Name_Family_Name"]             creator
     # Creator - Affiliation name

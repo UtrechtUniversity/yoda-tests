@@ -35,7 +35,7 @@ ${test_subcategory}         tqstestsubcat
 TestSetup
     # ${options}                              Get Browser Options
     # Create Webdriver                        ${BROWSER}                  options=${options}
-    Create Webdriver                        ${BROWSER}                  
+    Create Webdriver                        ${BROWSER}
     SeleniumLibrary.Go To                   ${URL}
     maximize browser window
 

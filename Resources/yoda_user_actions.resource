@@ -262,7 +262,7 @@ Read Latest Downloaded Text File
     RETURN                                            ${content}
 
 List Downloaded Files
-    ${files}=                                         List Files In Directory            ${DOWNLOAD_DIR} 
+    ${files}=                                         List Files In Directory            ${DOWNLOAD_DIR}
     Log Many                                          ${files}
 
 Delete Downloaded Files
