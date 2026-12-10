@@ -269,5 +269,5 @@ TestSetup
     # ${options}    Get Browser Options
     # Create Webdriver    ${BROWSER}    options=${options}
     Create Webdriver                                  ${BROWSER}
+    Maximize Browser Window
     SeleniumLibrary.Go To                             ${URL}
-    maximize browser window

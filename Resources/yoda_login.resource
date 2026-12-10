@@ -26,3 +26,4 @@ Logout Yoda
     Close browser
     #browser.Setup
     Create Webdriver                                  ${BROWSER}
+    Maximize Browser Window
