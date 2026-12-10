@@ -22,8 +22,3 @@ Login Local Yoda
 Logout Yoda
     Put Into View And Click                           ${UserDropdown}
     Click Element And Highlight                       //a[@href="/user/logout"]
-    # Logout workaround
-    Close browser
-    #browser.Setup
-    Create Webdriver                                  ${BROWSER}
-    Maximize Browser Window
