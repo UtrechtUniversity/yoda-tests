@@ -12,8 +12,7 @@ ${DOWNLOAD_DIR}    %{HOME}${/}Downloads
 
 *** Keywords ***
 Functional Admin Creates Group, Adds Users And Roles
-    [Arguments]
-    ...                                               ${admin_user_mail}
+    [Arguments]                                       ${admin_user_mail}
     ...                                               ${admin_user_id}
     ...                                               ${test_main_category}
     ...                                               ${test_subcategory}
@@ -34,8 +33,7 @@ Functional Admin Creates Group, Adds Users And Roles
     Logout Yoda
 
 Functional Admin Creates Simple Research Group
-    [Arguments]
-    ...                                               ${admin_user_mail}
+    [Arguments]                                       ${admin_user_mail}
     ...                                               ${admin_user_id}
     ...                                               ${test_main_category}
     ...                                               ${test_subcategory}
