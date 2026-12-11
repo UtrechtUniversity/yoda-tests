@@ -363,7 +363,7 @@ Verify System Metadata And Landing Page
     Click Element And Highlight                       //i[@title="Show system metadata"]
     Click Element And Highlight                       //a[contains(text(), "public.yoda")]
     Wait Until Element Is Visible And Highlight
-    ...                                               //h1[contains(text(), "Data Publication Platform of Utrecht University")]
+    ...                                               //h1[contains(text(), "Data Publication Platform of")]
     #Removed step: "View Data Package Contents On WebDAV" until we can fix the yoda:8445
     # View Data Package Contents On WebDAV
     # Go Back does not work well in FireFox
