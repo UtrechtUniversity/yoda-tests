@@ -228,7 +228,7 @@ Check GoCommands Data
 
 Wait For Downloaded File
     [Arguments]                                       ${file_name}                       ${timeout}=30s
-    ${downloaded_file: str}=                          VAR       ${DOWNLOAD_DIR}/${file_name}
+    ${downloaded_file: str}=                          Set Variable                       ${DOWNLOAD_DIR}/${file_name}
     Wait Until Created                                ${downloaded_file}                 ${timeout}
     Wait Until Keyword Succeeds                       ${timeout}                         1s                       File Should Not Be Empty                          ${downloaded_file}
     RETURN                                            ${downloaded_file}

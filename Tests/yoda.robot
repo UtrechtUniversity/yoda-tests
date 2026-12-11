@@ -100,7 +100,6 @@ Publication Flow Regression Test
     Data Manager Sorts And Clears Notifications
     ...                                               ${datamanager_mail}
     ...                                               ${datamanager_id}
-    ...                                               ${timestamp}
 
     Researcher Sorts And Clears Notifications
     ...                                               ${researcher_mail}
@@ -179,7 +178,6 @@ Second Publication Flow Regression Test
     Data Manager Sorts And Clears Notifications
     ...                                               ${datamanager_mail}
     ...                                               ${datamanager_id}
-    ...                                               ${timestamp}secondversion
 
     View Statistics As Datamanager
     ...                                               ${datamanager_mail}

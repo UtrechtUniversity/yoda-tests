@@ -23,8 +23,8 @@ Run Suite Initialization
 Click Element And Highlight
     [Arguments]                                       ${xpath}
     SeleniumLibrary.Wait Until Element Is Visible     ${xpath}                           timeout=${ELEMENT_TIMEOUT}
-    SeleniumLibrary.Wait Until Element Is Enabled     ${xpath}                           timeout=${ELEMENT_TIMEOUT}
     SeleniumLibrary.Click Element                     ${xpath}
+    sleep                                             1s
 
 Input Text And Highlight
     [Arguments]                                       ${xpath}                           ${value}

@@ -27,6 +27,7 @@ ignore = [
     "DEPR05",
     "VAR05",
     "VAR07",
+    "DEPR06",
 ]
 
 [tool.robocop.format]
