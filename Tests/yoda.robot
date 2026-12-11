@@ -32,7 +32,7 @@ ${test_subcategory}      tqstestsubcat
 
 *** Test Cases ***
 Publication Flow Regression Test
-    [Documentation]    Precondition: The system has tqstestcat and tqstestsubcat. All users described in the variables above are present.
+    [Documentation]    Precondition: The system has test-automation category. All users described in the variables above are present.
     ...    There must be one DATAMANAGER group present within the category structure.
     ...    Functional Admin Creates Groups, Adds Users And Roles. View rights are tested.
     ...    Researcher Uploads Data to research space And Submits Datapackage for Vault. Status in Research space is Submitted for Vault.
