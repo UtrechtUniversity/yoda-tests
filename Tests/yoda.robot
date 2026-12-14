@@ -104,7 +104,6 @@ Publication Flow Regression Test
     Researcher Sorts And Clears Notifications
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
-    ...                                               ${timestamp}
 
 #    Clean Yoda
 #    ...    ${admin_user_mail}
@@ -187,7 +186,6 @@ Second Publication Flow Regression Test
     Researcher Sorts And Clears Notifications
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
-    ...                                               ${timestamp}secondversion
 
     View Statistics As Researcher
     ...                                               ${researcher_mail}
