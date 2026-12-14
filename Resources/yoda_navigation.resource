@@ -143,9 +143,7 @@ Sort Notifications To Oldest On Top
     ${sorted_list: list}                              Copy List                          ${datetime_list}
     Sort List                                         ${sorted_list}  # Sort List for Datetime objects are sorted from earliest to latest (oldest first).
     Log                                               Actual timestamps: ${datetime_list}
-    Log To Console                                    Actual timestamps:\n${datetime_list}
     Log                                               Sorted timestamps: ${sorted_list}
-    Log To Console                                    Sorted timestamps:\n${sorted_list}
     Should Be Equal As Strings                        ${datetime_list}                   ${sorted_list}
 
 Copy Datapackage To Research Space
