@@ -5,7 +5,6 @@ select = [
 ignore = [
     "missing-doc-resource-file",
     "missing-doc-keyword",
-    "wrong-case-in-keyword-name",
     "section-variable-not-uppercase",
     "line-too-long",
     "missing-doc-test-case",

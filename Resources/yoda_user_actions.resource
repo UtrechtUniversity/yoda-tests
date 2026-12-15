@@ -23,7 +23,7 @@ Functional Admin Creates Group, Adds Users And Roles
     ...                                               ${groupmanager_mail}
     # Login Yoda    ${admin_user_mail}    ${admin_user_id}
     Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
-    Go to group manager menu
+    Go To Group Manager
     Create Group                                      research-                          ${test_main_category}    ${test_subcategory}      ${timestamp}             ${schema}
     Add User To Group                                 researcher                         ${researcher_mail}       research-tqs${timestamp}
     Add User To Group                                 datamanager                        ${datamanager_mail}      research-tqs${timestamp}
@@ -42,7 +42,7 @@ Functional Admin Creates Simple Research Group
     ...                                               ${datamanager_mail}
     ...                                               ${researcher_mail}
     Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
-    Go to group manager menu
+    Go To Group Manager
     Create Group                                      research-                          ${test_main_category}    ${test_subcategory}      ${timestamp}             ${schema}
     Add User To Group                                 researcher                         ${researcher_mail}       research-tqs${timestamp}
     Add User To Group                                 datamanager                        ${datamanager_mail}      research-tqs${timestamp}
@@ -58,7 +58,7 @@ Group Manager Has Viewer Rights Only
 Researcher Uploads Data To Package And Submits For The Vault
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Search for Research Folder                        ${timestamp}
+    Search For Research Folder                        ${timestamp}
     Upload File
     Submit Data Package And Keep A Copy In Research Space
     Logout Yoda
@@ -66,7 +66,7 @@ Researcher Uploads Data To Package And Submits For The Vault
 Researcher Re-Submits Data Package For Acceptance To Vault
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Go to Notifications
+    Go To Notifications
     Select Rejected Research                          ${timestamp}
     Submit Data Package And Keep A Copy In Research Space
     Wait Until Element Is Visible And Highlight       //span[text()="Submitted"]
@@ -75,7 +75,7 @@ Researcher Re-Submits Data Package For Acceptance To Vault
 Researcher Submits New Version Data Package For The Vault
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Go to Notifications
+    Go To Notifications
     Select Published Research                         ${timestamp}
     Go To Research
     Submit Data Package And Keep A Copy In Research Space
@@ -85,7 +85,7 @@ Researcher Submits New Version Data Package For The Vault
 Data Manager Rejects Submission
     [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
-    Go to Notifications
+    Go To Notifications
     Rejects Submission                                ${timestamp}
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Rejected")]
     Logout Yoda
@@ -98,33 +98,33 @@ Researcher Completes Default-3 Metadata Form
     Fill In Default-3 Metadata Form
     Logout Yoda
 
-Researcher Completes epos-msl-0 Metadata Form
+Researcher Completes Epos-msl-0 Metadata Form
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Select research folder                            ${timestamp}
     Access Metadata Form
-    Fill In epos-msl-0 Metadata Form
+    Fill In Epos-msl-0 Metadata Form
     Logout Yoda
 
 Data Manager Accepts Submission For The Vault
     [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
-    Go to Notifications
+    Go To Notifications
     Data Manager Accepts Submission                   ${timestamp}
     Logout Yoda
 
 Researcher Submits For Publication
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Go to Notifications
+    Go To Notifications
     Submit for publication                            ${timestamp}
-    Accept Terms and Conditions
+    Accept Terms And Conditions
     Logout Yoda
 
 Researcher Verifies New Version Of Data Package
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Go to Notifications
+    Go To Notifications
     Click Element And Highlight
     ...                                               //p[contains(text(), "Data package published")]/../../small[contains(text(), "research-tqs${timestamp}")][1]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Published")]
@@ -138,7 +138,7 @@ Researcher Verifies New Version Of Data Package
 Data Manager Approves Publication And Edits Metadata
     [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp: str}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
-    Go to Notifications
+    Go To Notifications
     Approve And Publish                               ${timestamp}
     Run Keyword And Continue On Failure               Verify System Metadata And Landing Page
     Execute JavaScript                                window.history.back()
@@ -149,7 +149,7 @@ Data Manager Approves Publication And Edits Metadata
 Data Manager Approves Publication
     [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
-    Go to Notifications
+    Go To Notifications
     Approve And Publish                               ${timestamp}
     Logout Yoda
 
@@ -158,11 +158,11 @@ Researcher Copies Datapackage From Vault To Research Space
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Select research folder                            ${timestamp}
     Lock Research Space
-    Go to Vault
-    Select vault research folder                      ${timestamp}
+    Go To Vault
+    Select Vault Research Folder                      ${timestamp}
     Verify Datapackage Locked                         ${timestamp}
     Verify Research Space Is Unlocked
-    Select vault research folder                      ${timestamp}
+    Select Vault Research Folder                      ${timestamp}
     Copy Datapackage To Research Space                ${timestamp}
     Verify Datapackage Copied                         ${timestamp}
     Delete Copied Datapackage                         ${timestamp}
@@ -171,7 +171,7 @@ Researcher Copies Datapackage From Vault To Research Space
 Sort And Clear Notifications
     [Arguments]                                       ${user_mail}                       ${user_id}
     Login Local Yoda                                  ${user_mail}                       ${user_id}
-    Go to Notifications
+    Go To Notifications
     Click Element And Highlight                       //button[contains(text(), 'Sort order')]
     Click Element And Highlight                       //a[contains(text(), 'Oldest first')]
     Sort Notifications To Oldest On Top
@@ -182,14 +182,14 @@ Sort And Clear Notifications
 View Statistics As Researcher
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Go to Statistics
+    Go To Statistics
     Check Statistics                                  ${timestamp}
     Logout Yoda
 
 View Statistics As Datamanager
     [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
-    Go to Statistics
+    Go To Statistics
     Check Statistics                                  ${timestamp}
     Check Category Statistics
     Logout Yoda
@@ -265,7 +265,7 @@ Download And Check YAML File
 
 Download And Check CSV File
     Delete Downloaded Files                           *.csv
-    Put into view and click                           //button[@id="export-statistics"]
+    Put Into View And Click                           //button[@id="export-statistics"]
     ${csv_file: str}=                                 Get Latest Downloaded File         *.csv                    30s
     ${csv_text: str}=                                 Get File                           ${csv_file}
     List Downloaded Files
@@ -293,7 +293,7 @@ Check Category Statistics
 # Clean Yoda
 #    [Arguments]    ${admin_user_mail}    ${admin_user_id}    ${test_main_category}    ${datamanager_mail}
 #    Login Yoda    ${admin_user_mail}    ${admin_user_id}
-#    Go to group manager menu
+#    Go To Group Manager
 #    Select Root Test Category    ${test_main_category}
 #    Select Group    datamanager-${test_main_category}
 #    Select User    ${datamanager_mail}

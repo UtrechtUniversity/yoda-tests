@@ -8,7 +8,7 @@ ${dropdown_data_classification}    //span[@id="select2-f-group-create-data-class
 
 
 *** Keywords ***
-Check And Delete datamanager Group
+Check And Delete Datamanager Group
     [Arguments]                                       ${test_main_category}
     Put Into View And Click                           //div[@data-name="${test_main_category}"]/a/i
     ${status: bool}                                   Run Keyword And Return Status      Click Element And Highlight
@@ -38,7 +38,7 @@ Create Group
     # Select Metadata schema
     Select Metadata Schema                            ${schema}
     # Select Group Type
-    Select Group type                                 ${grouptype}
+    Select Group Type                                 ${grouptype}
     IF    "${grouptype}" == "research-"
         # Input Group Name
         Input Text And Highlight                          //input[@name="group_name"]        tqs${timestamp}
@@ -75,7 +75,7 @@ Select Metadata Schema
     Input Text And Highlight                          //input[@class="select2-search__field"]                     ${schema}
     Click Element And Highlight                       //ul/li/span[contains(text(),'${schema}')]
 
-Select Group type
+Select Group Type
     [Arguments]                                       ${grouptype}
     Click Element And Highlight                       //button[@id="f-group-create-prefix-button"]
     Click Element And Highlight                       //a[@data-value="${grouptype}"]
@@ -114,5 +114,5 @@ Add Role To User
     [Arguments]                                       ${role}
     #    Last user added is automatically selected after addition
     #    To select other checkboxes:    //a[starts-with(@data-name, "${email}")]/input
-    Put into view and click                           //a[@title="${role}"]
+    Put Into View And Click                           //a[@title="${role}"]
     Wait Until Element Is Visible And Highlight       //div[starts-with(., "Roles for user") and contains(., "were updated successfully.")]

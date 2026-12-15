@@ -4,10 +4,10 @@ Resource    ./yoda_navigation.resource
 
 
 *** Keywords ***
-Verify Vault Submission is Unpublished
+Verify Vault Submission Is Unpublished
     [Arguments]                                       ${Timestamp}
     Navigation Bar: Go To Vault
-    Select vault research folder                      ${Timestamp}
+    Select Vault Research Folder                      ${Timestamp}
     ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible And Highlight
     ...                                               //a[contains(text(), "research-tqs${Timestamp}")]
     WHILE    not ${status}

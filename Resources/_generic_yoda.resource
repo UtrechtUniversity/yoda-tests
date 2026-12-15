@@ -43,7 +43,7 @@ Wait Until Element Is Visible And Highlight
     Set Selenium Timeout                              60s
     SeleniumLibrary.Wait Until Element Is Visible     ${xpath}
 
-Put into view and click
+Put Into View And Click
     [Arguments]                                       ${xpath}
     Wait Until Element Is Visible                     ${xpath}
     ${x: int}=                                        Get Horizontal Position            ${xpath}
@@ -52,7 +52,7 @@ Put into view and click
     sleep                                             5
     Click Element                                     ${xpath}
 
-Put into view and input text
+Put Into View And Input Text
     [Arguments]                                       ${xpath}                           ${value}
     Wait Until Element Is Visible                     ${xpath}
     ${x: int}=                                        Get Horizontal Position            ${xpath}

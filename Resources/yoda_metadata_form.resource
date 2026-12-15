@@ -51,7 +51,7 @@ Fill In Default-3 Metadata Form
     Click Element And Highlight                       //input[@id="yoda_Collected_End_Date"]
     Fill In Date Field                                field=${collected_end_date}        day=${day}               month=${month}           year=${next_year}
     # Location
-    Put into view and input text                      //input[@id="yoda_Covered_Geolocation_Place_0"]             Granada
+    Put Into View And Input Text                      //input[@id="yoda_Covered_Geolocation_Place_0"]             Granada
     # Period covered
     Click Element And Highlight                       //input[@id="yoda_Collected_Start_Date"]
     Fill In Date Field                                field=${covered_period_start_date}                          day=${day}               month=${month}           year=${current_year}
@@ -60,7 +60,7 @@ Fill In Default-3 Metadata Form
     # Keywords
     Input Text And Highlight                          //input[@id="yoda_Keyword_0"]      TEST
     # Relation type
-    Put into view and click                           //input[@id="react-select-4-input"]
+    Put Into View And Click                           //input[@id="react-select-4-input"]
     Click Element And Highlight                       //input[@id="react-select-4-input"]
     Click Element And Highlight                       //div[contains(text(), "Continues: Continues this current datapackage")]
     # Title of the related resource
@@ -74,44 +74,44 @@ Fill In Default-3 Metadata Form
     Click Element And Highlight                       ${embargo_end_date}
     Fill In Date Field                                field=${embargo_end_date}          day=${day}               month=${month}           year=${next_year}
     # Data classification
-    Put into view and click                           //input[@id="react-select-7-input"]
+    Put Into View And Click                           //input[@id="react-select-7-input"]
     Click Element And Highlight                       //div[contains(text(), "Public")]
     # Name of collection
     Input Text And Highlight                          //input[@id="yoda_Collection_Name"]                         Project Super Test
     # Funder
     Input Text And Highlight                          //input[@id="yoda_Funding_Reference_0_Funder_Name"]         Mr. Funder Inc.
     # Award number
-    Put into view and input text                      //input[@id="yoda_Funding_Reference_0_Award_Number"]        NSF 1234567
+    Put Into View And Input Text                      //input[@id="yoda_Funding_Reference_0_Award_Number"]        NSF 1234567
     # Remarks
     Input Text And Highlight                          //input[@id="yoda_Remarks"]        Remarks from the datamanager
     # Creator Given Name
-    Put into view and input text                      //input[@id="yoda_Creator_0_Name_Given_Name"]               Creator Given Name
+    Put Into View And Input Text                      //input[@id="yoda_Creator_0_Name_Given_Name"]               Creator Given Name
     # Creator Family Name
     Input Text And Highlight                          //input[@id="yoda_Creator_0_Name_Family_Name"]              Creator Family Name
     # Creator Affiliation name
-    Put into view and click                           //input[@id="react-select-8-input"]
+    Put Into View And Click                           //input[@id="react-select-8-input"]
     Click Element And Highlight                       //div[contains(text(), "Alfa College")]
     # Creator Affiliation identifier
     Input Text And Highlight                          //small[contains(text(), "affiliation of the creator")]/../..//*/input[@class="form-control"]
     ...                                               https://ror.org/030ms0k96
     # Creator Person identifier Type
-    Put into view and click                           //input[@id="react-select-9-input"]
+    Put Into View And Click                           //input[@id="react-select-9-input"]
     Click Element And Highlight                       //div[contains(text(), "DAI")]
     Sleep                                             1s
     Input Text And Highlight                          //legend[text()="Creator"]/..//label[text()="Identifier"]/..//input
     ...                                               info:eu-repo/dai/nl/56253583500
     # Contributor Given Name
-    Put into view and input text                      //input[@id="yoda_Contributor_0_Name_Given_Name"]           Contributor Given
+    Put Into View And Input Text                      //input[@id="yoda_Contributor_0_Name_Given_Name"]           Contributor Given
     # Contributor Family Name
     Input Text And Highlight                          //input[@id="yoda_Contributor_0_Name_Family_Name"]          Contributor Family
     # Contributor Affiliation name
-    Put into view and click                           //input[@id="react-select-11-input"]
+    Put Into View And Click                           //input[@id="react-select-11-input"]
     Click Element And Highlight                       //div[contains(text(), "Avans+")]
     # Contributor Affiliation identifier
     Input Text And Highlight                          (//legend[text()="Contributor"]/..//label[text()="Affiliation identifier"]/..//input)[1]
     ...                                               https://ror.org/003meye08
     # Contributor Type identifier
-    Put into view and click                           //input[@id="react-select-12-input"]
+    Put Into View And Click                           //input[@id="react-select-12-input"]
     Click Element And Highlight                       //div[contains(text(), "Author identifier (Scopus)")]
     # Contributor Person identifier
     Click Element And Highlight                       (//legend[text()="Contributor"]/..//label[text()="Identifier"]/..//input)[1]
@@ -121,11 +121,11 @@ Fill In Default-3 Metadata Form
     Sleep                                             5s
     # Green bar 100%
     Wait Until Element Is Visible And Highlight       //div[@title="Required for the vault: 25, currently filled required fields: 25"]
-    Put into view and click                           //button[contains(text(), "Save")]
+    Put Into View And Click                           //button[contains(text(), "Save")]
     Wait Until Element Is Visible And Highlight       //div[contains(text(), "Updated metadata")]
     Click Element And Highlight                       //a[@title="Close metadata form"]
 
-Fill In epos-msl-0 Metadata Form
+Fill In Epos-msl-0 Metadata Form
     ${day: str}                                       DateTime.Get Current Date          result_format=%d
     ${month: str}                                     DateTime.Get Current Date          result_format=%m
     ${current_year: str}                              DateTime.Get Current Date          result_format=%Y
@@ -156,11 +156,11 @@ Fill In epos-msl-0 Metadata Form
     Click Element And Highlight                       //input[@id="yoda_Collected_End_Date"]
     Fill In Date Field                                field=${collected_end_date}        day=${day}               month=${month}           year=${next_year}
     # Location
-    Put into view and input text                      //input[@id="yoda_GeoLocation_0_Description_Spatial"]       Utrecht
+    Put Into View And Input Text                      //input[@id="yoda_GeoLocation_0_Description_Spatial"]       Utrecht
     # Period covered
     Click Element And Highlight                       //input[@id="yoda_GeoLocation_0_Description_Temporal_Start_Date"]
     Fill In Date Field                                field=${covered_period_start_date_EPOS}                     day=${day}               month=${month}           year=${current_year}
-    Put into view and click                           //input[@id="yoda_GeoLocation_0_Description_Temporal_End_Date"]
+    Put Into View And Click                           //input[@id="yoda_GeoLocation_0_Description_Temporal_End_Date"]
     Fill In Date Field                                field=${covered_period_end_date_EPOS}                       day=${day}               month=${month}           year=${next_year}
     # Keywords
     Click Element And Highlight                       //div[@class="ant-select-selector"]
@@ -169,7 +169,7 @@ Fill In epos-msl-0 Metadata Form
     Element Should Be Visible                         //span[@class="ant-select-selection-item"]/span[contains(text(), "Material")]
     Element Should Be Visible                         //span[@class="ant-select-selection-item"]/span[contains(text(), "meteorite")]
     # Relation type
-    Put into view and click                           //input[@id="react-select-5-input"]
+    Put Into View And Click                           //input[@id="react-select-5-input"]
     Click Element And Highlight                       //input[@id="react-select-5-input"]
     Click Element And Highlight                       //div[contains(text(), "Continues: Continues this current datapackage")]
     # Title of the related resource
@@ -184,48 +184,48 @@ Fill In epos-msl-0 Metadata Form
     # Funder
     Input Text And Highlight                          //input[@id="yoda_Funding_Reference_0_Funder_Name"]         Yoda Inc.
     # Grant number
-    Put into view and input text                      //input[@id="yoda_Funding_Reference_0_Award_Number"]        NSF 1234567
+    Put Into View And Input Text                      //input[@id="yoda_Funding_Reference_0_Award_Number"]        NSF 1234567
     # Embargo end date
     Click Element And Highlight                       ${embargo_end_date}
     Fill In Date Field                                field=${embargo_end_date}          day=${day}               month=${month}           year=${next_year}
     # Data type
-    Put into view and click                           //input[@id="react-select-7-input"]
+    Put Into View And Click                           //input[@id="react-select-7-input"]
     Click Element And Highlight                       //div[@id="react-select-7-option-0"]  # Datapackage
     # Data classification
     Click Element And Highlight                       //input[@id="react-select-8-input"]
     Click Element And Highlight                       //div[contains(text(), "Public")]
     # Creator - Given Name
-    Put into view and input text                      //input[@id="yoda_Creator_0_Name_Given_Name"]               test
+    Put Into View And Input Text                      //input[@id="yoda_Creator_0_Name_Given_Name"]               test
     # Creator - Family Name
     Input Text And Highlight                          //input[@id="yoda_Creator_0_Name_Family_Name"]              creator
     # Creator - Affiliation name
-    Put into view and click                           //input[@id="react-select-9-input"]
+    Put Into View And Click                           //input[@id="react-select-9-input"]
     Click Element And Highlight                       //div[contains(text(), "Alfa College")]
     # Creator - Affiliation identifier
     Input Text And Highlight                          //small[contains(text(), "affiliation of the creator")]/../..//*/input[@class="form-control"]
     ...                                               https://ror.org/030ms0k96
     # Creator - Person identifier - Type
-    Put into view and click                           //input[@id="react-select-10-input"]
+    Put Into View And Click                           //input[@id="react-select-10-input"]
     Click Element And Highlight                       //div[contains(text(), "DAI")]
     Sleep                                             1s
     # Creator - Person identifier - Identifier
     Input Text And Highlight                          //legend[text()="Creator"]/..//label[text()="Identifier"]/..//input
     ...                                               info:eu-repo/dai/nl/56253583500
     # Contributor - Given Name
-    Put into view and input text                      //input[@id="yoda_Contributor_0_Name_Given_Name"]           test
+    Put Into View And Input Text                      //input[@id="yoda_Contributor_0_Name_Given_Name"]           test
     # Contributor - Family Name
     Input Text And Highlight                          //input[@id="yoda_Contributor_0_Name_Family_Name"]          contributer
     # Contributor - Contributor type
-    Put into view and click                           //input[@id="react-select-11-input"]
+    Put Into View And Click                           //input[@id="react-select-11-input"]
     Click Element And Highlight                       //div[contains(text(), "ContactPerson")]
     # Contributor - Affiliation name
-    Put into view and click                           //input[@id="react-select-12-input"]
+    Put Into View And Click                           //input[@id="react-select-12-input"]
     Click Element And Highlight                       //div[contains(text(), "Avans+")]
     # Contributor - Affiliation identifier
     Input Text And Highlight                          (//legend[text()="Contributor"]/..//label[text()="Affiliation identifier"]/..//input)[1]
     ...                                               https://ror.org/003meye08
     # Contributor - Person identifier - Type
-    Put into view and click                           //input[@id="react-select-13-input"]
+    Put Into View And Click                           //input[@id="react-select-13-input"]
     Sleep                                             1s
     Scroll Element Into View                          //div[@id="react-select-13-option-1"][contains(text(), "DAI")]
     Click Element And Highlight                       //div[@id="react-select-13-option-1"][contains(text(), "DAI")]
@@ -238,7 +238,7 @@ Fill In epos-msl-0 Metadata Form
     # Contact person - Family Name
     Input Text And Highlight                          //input[@id="yoda_Contact_0_Name_Family_Name"]              contact
     # Contact person - Person identifier - Type
-    Put into view and click                           //input[@id="react-select-15-input"]
+    Put Into View And Click                           //input[@id="react-select-15-input"]
     Sleep                                             1s
     Scroll Element Into View                          //legend[text()="Contact person"]/..//label[text()="Type"]/..//*[contains(text(), "DAI")]
     Click Element And Highlight                       //legend[text()="Contact person"]/..//label[text()="Type"]/..//*[contains(text(), "DAI")]
@@ -248,9 +248,9 @@ Fill In epos-msl-0 Metadata Form
     # This part deals with this field and firefox
     Execute JavaScript                                document.evaluate('(//legend[text()="Contributor"]/..//label[text()="Identifier"]/..//input)[1]', document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.value = "56253583400";
     Execute Javascript                                window.scrollTo(0, 0)  # scroll to top
-    Put into view and click                           (//button[contains(text(), "Save")])
+    Put Into View And Click                           (//button[contains(text(), "Save")])
     # Green bar 100%
     Wait Until Element Is Visible And Highlight       //div[@title="Required for the vault: 33, currently filled required fields: 33"]
-    Put into view and click                           (//button[contains(text(), "Save")])[1]
+    Put Into View And Click                           (//button[contains(text(), "Save")])[1]
     Wait Until Element Is Visible And Highlight       //div[contains(text(), "Updated metadata")]
     Click Element And Highlight                       //a[@title="Close metadata form"]

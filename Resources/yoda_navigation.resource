@@ -58,27 +58,27 @@ Navigation Bar: Research
 Navigation Bar: Go To Vault
     Click Element And Highlight                       //a[@href="/vault/browse"]
 
-Go to Statistics
+Go To Statistics
     Click Element And Highlight                       ${userdropdown}
     Click Element And Highlight                       //a[@href="/stats/"]
 
-Go to Data Transfer
+Go To Data Transfer
     Click Element And Highlight                       ${userdropdown}
     Click Element And Highlight                       //a[@href="/user/data_transfer"]
 
-Go to group manager menu
+Go To Group Manager
     Click Element And Highlight                       ${userdropdown}
     Click Element And Highlight                       //a[@href="/group_manager/"]
 
-Go to admin menu
+Go To Admin
     Click Element And Highlight                       ${userdropdown}
     Click Element And Highlight                       ${clickable_button_administration}
 
-Go to Notifications
+Go To Notifications
     Put Into View And Click                           ${userdropdown}
     Click Element And Highlight                       //a[@href="/user/notifications"]
 
-Go to Vault
+Go To Vault
     Click Element And Highlight                       //a[contains(text(), "Go to vault")]
 
 Go To Research
@@ -88,7 +88,7 @@ Select Root Test Category
     [Arguments]                                       ${roottestcategory}
     Put Into View And Click                           //div[@data-name="${roottestcategory}"]/a/i
 
-Search for Research Folder
+Search For Research Folder
     [Arguments]                                       ${timestamp}
     Click Element And Highlight                       //span[@id="top_search_concept"]
     Click Element And Highlight                       //a[(contains(text(), "Search by folder"))]
@@ -108,7 +108,7 @@ Select Research Folder
     END
     Click Element And Highlight                       ${group_link}
 
-Select vault research folder
+Select Vault Research Folder
     [Arguments]                                       ${Timestamp}
     Sleep                                             5s
     ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
@@ -306,7 +306,7 @@ Submit For Publication
     END
     Click Element And Highlight                       //button[contains(text(), "Next")]
 
-Accept Terms and Conditions
+Accept Terms And Conditions
     Wait Until Element Is Visible And Highlight       //div[@id="confirmAgreementConditions"]//div[@class="modal-content"]
     Click Element And Highlight                       //input[@id="checkbox-confirm-conditions"]
     Click Element And Highlight                       //button[contains(text(), "Confirm agreement")]
@@ -355,40 +355,40 @@ View Data Package Contents On WebDAV
     Close Window
     Switch Window                                     MAIN
 
-Create and verify Banner
+Create And Verify Banner
     Input Text And Highlight                          //textarea[@id="admin-banner-message"]                      Maintenance Banner Test
     Click Element And Highlight                       //button[@id="admin-set-banner"]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Set banner message successfully")]]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Maintenance Banner Test")]]
-    Check color of warning banner                     /#ffc107
+    Check Color Of Warning Banner                     /#ffc107
     Click Element And Highlight                       //input[@id="admin-banner-importance"]
     Click Element And Highlight                       //button[@id="admin-set-banner"]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Set banner message successfully")]]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Maintenance Banner Test")]]
-    Check color of danger banner                      /#dc3545
+    Check Color Of Danger Banner                      /#dc3545
     Click Element And Highlight                       //button[@id="admin-remove-banner"]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Banner removed successfully")]]
 
-Select theme
+Select Theme
     [Arguments]                                       ${theme}
     Click Element And Highlight                       //select[@id="admin-theme-selection"]
     Click Element And Highlight                       //option[@value="${theme}"]
     Click Element And Highlight                       //button[@id="admin-set-theme"]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Theme changed successfully.")]]
 
-Check theme color of button
+Check Theme Color Of Button
     [Arguments]                                       ${themecolor}
     ${color: str}                                     Execute JavaScript
     ...                                               return window.getComputedStyle(document.querySelector('#admin-set-theme')).getPropertyValue('--bs-btn-bg').trim();
     Should Be Equal                                   /${color}                          ${themecolor}
 
-Check color of danger banner
+Check Color Of Danger Banner
     [Arguments]                                       ${bannercolor}
     ${color: str}                                     Execute JavaScript
     ...                                               return window.getComputedStyle(document.querySelector('div[role="alert"]')).getPropertyValue('--bs-danger').trim();
     Should Be Equal                                   /${color}                          ${bannercolor}
 
-Check color of warning banner
+Check Color Of Warning Banner
     [Arguments]                                       ${bannercolor}
     ${color: str}                                     Execute JavaScript
     ...                                               return window.getComputedStyle(document.querySelector('div[role="alert"]')).getPropertyValue('--bs-warning').trim();
@@ -398,9 +398,9 @@ Verify Publication Terms
     ${calendar_date: str}                             DateTime.Get Current Date          result_format=%d/%m/%Y
     ${testterms: str}                                 Set Variable                       <h2>This is a Publication Terms Test executed On ${calendar_date}</h2>
     Input Text And Highlight                          //textarea[@id="admin-publication-terms"]                   ${testterms}${MULTILINE_TERMS_ESPECIAL}
-    Put into view and click                           //button[@id="admin-set-terms"]
+    Put Into View And Click                           //button[@id="admin-set-terms"]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Publication terms updated successfully.")]]
-    Put into view and click                           //button[@id="admin-create-preview"]
+    Put Into View And Click                           //button[@id="admin-create-preview"]
     Wait Until Element Is Visible And Highlight       //textarea[text()[contains(.,"${testterms}")]]
     Click Element And Highlight                       //button[text()[contains(.,"Cancel")]]
     # Reset Terms and Conditions

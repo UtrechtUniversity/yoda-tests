@@ -218,7 +218,7 @@ Metadata Form epos-msl-0 Regression Test
     ...                                               ${datamanager_mail}
     ...                                               ${researcher_mail}
 
-    Researcher Completes epos-msl-0 Metadata Form
+    Researcher Completes Epos-msl-0 Metadata Form
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
     ...                                               ${timestamp}epos-msl-0
@@ -226,12 +226,12 @@ Metadata Form epos-msl-0 Regression Test
 Check Banner, Theme And Terms And Conditions
     [Documentation]    As an administrator, check if you can edit banners, themes and terms and conditions.
     Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
-    Go to admin menu
-    Create and verify Banner
-    Select theme                                      vu
-    Check theme color of button                       /#007ecc
-    Select theme                                      uu
-    Check theme color of button                       /#ffcd00
+    Go To Admin
+    Create And Verify Banner
+    Select Theme                                      vu
+    Check Theme Color Of Button                       /#007ecc
+    Select Theme                                      uu
+    Check Theme Color Of Button                       /#ffcd00
     Verify Publication Terms
     Logout Yoda
 
@@ -245,7 +245,7 @@ Functional Admin Creates And Deletes Research Group
     [Documentation]    As a group manager, create and delete a research group.
     ${timestamp: str}                                 DateTime.Get Current Date          result_format=%Y%m%d%H%M%S
     Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
-    Go to group manager menu
+    Go To Group Manager
     Create Group                                      research-                          ${test_main_category}    ${test_subcategory}      ${timestamp}             default-3
     Add User To Group                                 researcher                         ${researcher_mail}       research-tqs${timestamp}
     Remove Group                                      research-tqs${timestamp}
@@ -254,7 +254,7 @@ Functional Admin Creates And Deletes Research Group
 Check GoCommands
     [Documentation]    As a researcher, navigate to data transfer page and evaluate GoCommands parameters.
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Go to Data Transfer
+    Go To Data Transfer
     Check GoCommands Data
     Download And Check YAML File
 
