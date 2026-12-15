@@ -139,7 +139,7 @@ Data Manager Approves Publication And Edits Metadata
     [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
     Go to Notifications
-    Approve and publish                               ${timestamp}
+    Approve And Publish                               ${timestamp}
     Run Keyword And Continue On Failure               Verify System Metadata And Landing Page
     Execute JavaScript                                window.history.back()
     Sleep                                             1s
@@ -151,7 +151,7 @@ Data Manager Approves Publication
     [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
     Go to Notifications
-    Approve and publish                               ${timestamp}
+    Approve And Publish                               ${timestamp}
     Logout Yoda
 
 Researcher Copies Datapackage From Vault To Research Space

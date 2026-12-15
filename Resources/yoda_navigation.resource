@@ -98,31 +98,24 @@ Search for Research Folder
     Click Element And Highlight                       //a[@href="/research/?dir=%2Fresearch-tqs${timestamp}"]
 
 Select Research Folder
-    [Arguments]                                       ${Timestamp}
+    [Arguments]                                       ${timestamp}
+    ${group_link: str}                                Set Variable                       //a[normalize-space(.)="research-tqs${timestamp}"]
     Click Element And Highlight                       //a[@href="/research/browse"]
-    Sleep                                             5s
-    ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-    ...                                               //a[contains(text(), "research-tqs${Timestamp}")]
-    WHILE    not ${status}    limit=10 minutes
+    ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${group_link}            5s
+    WHILE    not ${found}    limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
-        sleep                                             5s
-        ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-        ...                                               //a[contains(text(), "research-tqs${Timestamp}")]
+        ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${group_link}            5s
     END
-    Click Element And Highlight                       //a[contains(text(), "research-tqs${Timestamp}")]
+    Click Element And Highlight                       ${group_link}
 
-Select vault research folder
-    [Arguments]                                       ${Timestamp}
-    Sleep                                             5s
-    ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-    ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
-    WHILE    not ${status}    limit=10 minutes
+Select Vault Research Folder
+    [Arguments]                                       ${timestamp}
+    ${folder_link: str}                               Set Variable                       //a[@href="?dir=%2Fvault-tqs${timestamp}"]
+    ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${folder_link}           5s
+    WHILE    not ${found}    limit=NONE
         Click Element And Highlight                       ${clickable_button_next}
-        Sleep                                             5s
-        ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-        ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
+        ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${folder_link}           5s
     END
-    ${folder_link: str}                               Set Variable                       (//a[contains(@href, '?dir=')])[last()]
     Click Element And Highlight                       ${folder_link}
 
 Select Vault Folder
@@ -314,37 +307,18 @@ Accept Terms and Conditions
     Click Element And Highlight                       //input[@id="checkbox-confirm-conditions"]
     Click Element And Highlight                       //button[contains(text(), "Confirm agreement")]
 
-Approve and publish
-    [Arguments]                                       ${Timestamp}
-    Click Element And Highlight
-    ...                                               //p[contains(text(), "Data package submitted for publication")]/../../small[contains(text(), "research-tqs${Timestamp}")]
+Approve And Publish
+    [Arguments]                                       ${timestamp}
+    Click Element And Highlight                       //p[contains(text(), "Data package submitted for publication")]/../../small[contains(text(), "research-tqs${timestamp}")]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Submitted for publication")]
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Approve for publication")]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Approved for publication")]
-    ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible                         //span[contains(text(), "Published")]
-    WHILE    not ${status}    limit=3 minutes
-        Reload Page
-        Sleep                                             10s
-        ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-        ...                                               //span[contains(text(), "Published")]
-    END
+    Wait Until Keyword Succeeds                       12x       15s                      Reload And Expect Published
 
-# Approve Second Publication and publish
-#    [Arguments]    ${Timestamp}
-#    Click Element And Highlight
-#    ...    //p[contains(text(), "Data package secured in vault")]/../../small[contains(text(), "research-tqs${Timestamp}")]
-#    Wait Until Element Is Visible And Highlight    //span[contains(text(), "Submitted for publication")]
-#    Click Element And Highlight    ${clickable_button_actionmenu}
-#    Click Element And Highlight    //a[contains(text(), "Approve for publication")]
-#    Wait Until Element Is Visible And Highlight    //span[contains(text(), "Approved for publication")]
-#    ${status}    Run Keyword And Return Status    Wait Until Element Is Visible And Highlight    //span[contains(text(), "Published")]
-#    WHILE    not ${status}    limit=10 minutes
-#    Reload Page
-#    Sleep    10s
-#    ${status}    Run Keyword And Return Status    Element Should Be Visible
-#    ...    //span[contains(text(), "Published")]
-#    END
+Reload And Expect Published
+    Reload Page
+    Wait Until Element Is Visible                     //span[normalize-space(.)="Published"]                      timeout=10s
 
 Verify User Has No Action Rights
     Wait Until Element Is Visible And Highlight       //button[@title="Create folders"]

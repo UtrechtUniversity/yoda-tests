@@ -16,7 +16,6 @@ Test Teardown    SeleniumLibrary.Close browser
 
 
 *** Variables ***
-${URL}                   about:blank
 ${BROWSER}               Firefox
 ${admin_user_mail}       functionaladminpriv
 ${admin_user_id}         functionaladminpriv
@@ -266,4 +265,3 @@ TestSetup
     # Create Webdriver    ${BROWSER}    options=${options}
     Create Webdriver                                  ${BROWSER}
     Maximize Browser Window
-    SeleniumLibrary.Go To                             ${URL}
