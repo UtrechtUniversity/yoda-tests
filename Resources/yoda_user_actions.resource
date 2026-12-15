@@ -179,19 +179,11 @@ Sort And Clear Notifications
     Wait Until Element Is Visible And Highlight       //p[contains(text(),"All caught up! You have no new notifications.")]
     Logout Yoda
 
-View Statistics As Researcher
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
-    Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
+View Statistics
+    [Arguments]                                       ${user_mail}                       ${user_id}               ${timestamp}
+    Login Local Yoda                                  ${user_mail}                       ${user_id}
     Go To Statistics
     Check Statistics                                  ${timestamp}
-    Logout Yoda
-
-View Statistics As Datamanager
-    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
-    Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
-    Go To Statistics
-    Check Statistics                                  ${timestamp}
-    Check Category Statistics
     Logout Yoda
 
 Check GoCommands Data

@@ -173,20 +173,20 @@ Second Publication Flow Regression Test
     ...                                               ${researcher_id}
     ...                                               ${timestamp}secondversion
 
-    Data Manager Sorts And Clears Notifications
+    Sort And Clear Notifications
     ...                                               ${datamanager_mail}
     ...                                               ${datamanager_id}
 
-    View Statistics As Datamanager
+    View Statistics
     ...                                               ${datamanager_mail}
     ...                                               ${datamanager_id}
     ...                                               ${timestamp}secondversion
 
-    Researcher Sorts And Clears Notifications
+    Sort And Clear Notifications
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
 
-    View Statistics As Researcher
+    View Statistics
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
     ...                                               ${timestamp}secondversion
