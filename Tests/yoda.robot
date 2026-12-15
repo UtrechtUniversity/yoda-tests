@@ -96,11 +96,11 @@ Publication Flow Regression Test
     ...                                               ${researcher_id}
     ...                                               ${timestamp}
 
-    Data Manager Sorts And Clears Notifications
+    Sort And Clear Notifications
     ...                                               ${datamanager_mail}
     ...                                               ${datamanager_id}
 
-    Researcher Sorts And Clears Notifications
+    Sort And Clear Notifications
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
 

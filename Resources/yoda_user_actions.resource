@@ -136,13 +136,12 @@ Researcher Verifies New Version Of Data Package
     Logout Yoda
 
 Data Manager Approves Publication And Edits Metadata
-    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
+    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp: str}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
     Go to Notifications
     Approve And Publish                               ${timestamp}
     Run Keyword And Continue On Failure               Verify System Metadata And Landing Page
     Execute JavaScript                                window.history.back()
-    Sleep                                             1s
     Edit Metadata                                     ${timestamp}
     Execute JavaScript                                window.history.back()
     Logout Yoda
@@ -169,30 +168,15 @@ Researcher Copies Datapackage From Vault To Research Space
     Delete Copied Datapackage                         ${timestamp}
     Logout Yoda
 
-Researcher Sorts And Clears Notifications
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}
-    Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
+Sort And Clear Notifications
+    [Arguments]                                       ${user_mail}                       ${user_id}
+    Login Local Yoda                                  ${user_mail}                       ${user_id}
     Go to Notifications
     Click Element And Highlight                       //button[contains(text(), 'Sort order')]
     Click Element And Highlight                       //a[contains(text(), 'Oldest first')]
-    Sleep                                             2s
     Sort Notifications To Oldest On Top
     Click Element And Highlight                       //button[contains(@title,"Mark all done")]
-    Wait Until Element Is Visible And Highlight
-    ...                                               //p[contains(text(),"All caught up! You have no new notifications.")]
-    Logout Yoda
-
-Data Manager Sorts And Clears Notifications
-    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}
-    Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
-    Go to Notifications
-    Click Element And Highlight                       //button[contains(text(), 'Sort order')]
-    Click Element And Highlight                       //a[contains(text(), 'Oldest first')]
-    Sleep                                             2s
-    Sort Notifications To Oldest On Top
-    Click Element And Highlight                       //button[contains(@title,"Mark all done")]
-    Wait Until Element Is Visible And Highlight
-    ...                                               //p[contains(text(),"All caught up! You have no new notifications.")]
+    Wait Until Element Is Visible And Highlight       //p[contains(text(),"All caught up! You have no new notifications.")]
     Logout Yoda
 
 View Statistics As Researcher

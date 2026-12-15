@@ -108,14 +108,18 @@ Select Research Folder
     END
     Click Element And Highlight                       ${group_link}
 
-Select Vault Research Folder
-    [Arguments]                                       ${timestamp}
-    ${folder_link: str}                               Set Variable                       //a[@href="?dir=%2Fvault-tqs${timestamp}"]
-    ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${folder_link}           5s
-    WHILE    not ${found}    limit=NONE
+Select vault research folder
+    [Arguments]                                       ${Timestamp}
+    Sleep                                             5s
+    ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
+    ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
+    WHILE    not ${status}    limit=10 minutes
         Click Element And Highlight                       ${clickable_button_next}
-        ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${folder_link}           5s
+        Sleep                                             5s
+        ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
+        ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
     END
+    ${folder_link: str}                               Set Variable                       (//a[contains(@href, '?dir=')])[last()]
     Click Element And Highlight                       ${folder_link}
 
 Select Vault Folder
