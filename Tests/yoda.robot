@@ -207,21 +207,21 @@ Metadata Form Default-3 Regression Test
     ...                                               ${researcher_id}
     ...                                               ${timestamp}default-3
 
-Metadata Form epos-msl-0 Regression Test
+Metadata Form Epos-msl-1 Regression Test
     Functional Admin Creates Simple Research Group
     ...                                               ${admin_user_mail}
     ...                                               ${admin_user_id}
     ...                                               ${test_main_category}
     ...                                               ${test_subcategory}
-    ...                                               ${timestamp}epos-msl-0
-    ...                                               epos-msl-0
+    ...                                               ${timestamp}epos-msl-1
+    ...                                               epos-msl-1
     ...                                               ${datamanager_mail}
     ...                                               ${researcher_mail}
 
-    Researcher Completes Epos-msl-0 Metadata Form
+    Researcher Completes Epos-msl-1 Metadata Form
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
-    ...                                               ${timestamp}epos-msl-0
+    ...                                               ${timestamp}epos-msl-1
 
 Check Banner, Theme And Terms And Conditions
     [Documentation]    As an administrator, check if you can edit banners, themes and terms and conditions.

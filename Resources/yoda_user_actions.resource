@@ -98,12 +98,12 @@ Researcher Completes Default-3 Metadata Form
     Fill In Default-3 Metadata Form
     Logout Yoda
 
-Researcher Completes Epos-msl-0 Metadata Form
+Researcher Completes Epos-msl-1 Metadata Form
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Select research folder                            ${timestamp}
     Access Metadata Form
-    Fill In Epos-msl-0 Metadata Form
+    Fill In Epos-msl-1 Metadata Form
     Logout Yoda
 
 Data Manager Accepts Submission For The Vault

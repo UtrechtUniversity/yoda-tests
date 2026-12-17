@@ -11,6 +11,8 @@ ${collected_start_date}                        //input[@id="yoda_Collected_Start
 ${collected_end_date}                          //input[@id="yoda_Collected_End_Date"]
 ${covered_period_start_date}                   //input[@id="yoda_Covered_Period_Start_Date"]
 ${covered_period_end_date}                     //input[@id="yoda_Covered_Period_End_Date"]
+${coverage_start_date}                         //input[@id="yoda_Coverage_Start_Date"]
+${coverage_end_date}                           //input[@id="yoda_Coverage_End_Date"]
 ${geolocation_period_covered_start_date}       //input[@id="yoda_GeoLocation_0_Description_Temporal_Start_Date"]
 ${geolocation_period_covered_end_date}         //input[@id="yoda_GeoLocation_0_Description_Temporal_End_Date"]
 ${collection_name}                             //input[@id="yoda_Collection_Name"]
@@ -112,8 +114,14 @@ Fill In Location
     Put Into View And Input Text                      //input[@id="yoda_Covered_Geolocation_Place_0"]             ${location_value}
 
 Fill In Period Covered
+    Click Element And Highlight                       ${covered_period_start_date}
     Fill In Date Field                                field=${covered_period_start_date}
     Fill In Date Field                                field=${covered_period_end_date}
+
+Fill In Coverage
+    Click Element And Highlight                       ${coverage_start_date}
+    Fill In Date Field                                field=${coverage_start_date}
+    Fill In Date Field                                field=${coverage_end_date}
 
 Fill In Geolocation Period Covered
     Click Element And Highlight                       ${geolocation_period_covered_start_date}
@@ -122,7 +130,7 @@ Fill In Geolocation Period Covered
 
 Fill In Keywords
     [Arguments]                                       ${schema}
-    IF    $schema == "epos-msl-0"
+    IF    $schema == "epos-msl-1"
         Click Element And Highlight                       //div[@class="ant-select-selector"]
         Click Element And Highlight                       //span[contains(text(), "${epos_keyword_1_value}")]/../../span/span/*
         Click Element And Highlight                       //span[contains(text(), "${epos_keyword_2_value}")]
@@ -135,7 +143,7 @@ Fill In Keywords
 
 Fill In Related Resource
     [Arguments]                                       ${schema}
-    IF    $schema == "epos-msl-0"
+    IF    $schema == "epos-msl-1"
         ${relation_type: str}                             Set Variable                       //input[@id="react-select-5-input"]
         ${relation_identifier: str}                       Set Variable                       //input[@id="react-select-6-input"]
     ELSE
@@ -159,7 +167,7 @@ Fill In Collection Name
 
 Fill In Funding
     [Arguments]                                       ${schema}
-    IF    $schema == "epos-msl-0"
+    IF    $schema == "epos-msl-1"
         Input Text And Highlight                          //input[@id="yoda_Funding_Reference_0_Funder_Reference"]    ${funding_reference_value}
     END
     Input Text And Highlight                          //input[@id="yoda_Funding_Reference_0_Funder_Name"]         ${funder_value}
@@ -277,17 +285,17 @@ Fill In Default-3 Metadata Form
     Fill In Contributor
     Save And Close Metadata Form                      required_fields=24
 
-Fill In Epos-msl-0 Metadata Form
+Fill In Epos-msl-1 Metadata Form
     Empty Metadata Form
     Fill In Title And Description
     Fill In Research Discipline
     Fill In Originating Laboratory
     Fill In Version
     Fill In Collection Period
-    Fill In Geolocation Period Covered
-    Fill In Keywords                                  schema=epos-msl-0
-    Fill In Related Resource                          schema=epos-msl-0
-    Fill In Funding                                   schema=epos-msl-0
+    Fill In Coverage
+    Fill In Keywords                                  schema=epos-msl-1
+    Fill In Related Resource                          schema=epos-msl-1
+    Fill In Funding                                   schema=epos-msl-1
     Fill In Embargo End Date
     Fill In Data Type
     Fill In Data Classification
