@@ -90,6 +90,14 @@ Data Manager Rejects Submission
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Rejected")]
     Logout Yoda
 
+Researcher Completes Core-2 Metadata Form
+    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
+    Select research folder                            ${timestamp}
+    Access Metadata Form
+    Fill In Core-2 Metadata Form
+    Logout Yoda
+
 Researcher Completes Default-3 Metadata Form
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}

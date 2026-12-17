@@ -191,13 +191,29 @@ Second Publication Flow Regression Test
     ...                                               ${researcher_id}
     ...                                               ${timestamp}secondversion
 
+Metadata Form Core-2 Regression Test
+    Functional Admin Creates Simple Research Group
+    ...                                               ${admin_user_mail}
+    ...                                               ${admin_user_id}
+    ...                                               ${test_main_category}
+    ...                                               ${test_subcategory}
+    ...                                               ${timestamp}-core-2
+    ...                                               core-2
+    ...                                               ${datamanager_mail}
+    ...                                               ${researcher_mail}
+
+    Researcher Completes Core-2 Metadata Form
+    ...                                               ${researcher_mail}
+    ...                                               ${researcher_id}
+    ...                                               ${timestamp}-core-2
+
 Metadata Form Default-3 Regression Test
     Functional Admin Creates Simple Research Group
     ...                                               ${admin_user_mail}
     ...                                               ${admin_user_id}
     ...                                               ${test_main_category}
     ...                                               ${test_subcategory}
-    ...                                               ${timestamp}default-3
+    ...                                               ${timestamp}-default-3
     ...                                               default-3
     ...                                               ${datamanager_mail}
     ...                                               ${researcher_mail}
@@ -205,7 +221,7 @@ Metadata Form Default-3 Regression Test
     Researcher Completes Default-3 Metadata Form
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
-    ...                                               ${timestamp}default-3
+    ...                                               ${timestamp}-default-3
 
 Metadata Form Epos-msl-1 Regression Test
     Functional Admin Creates Simple Research Group
@@ -213,7 +229,7 @@ Metadata Form Epos-msl-1 Regression Test
     ...                                               ${admin_user_id}
     ...                                               ${test_main_category}
     ...                                               ${test_subcategory}
-    ...                                               ${timestamp}epos-msl-1
+    ...                                               ${timestamp}-epos-msl-1
     ...                                               epos-msl-1
     ...                                               ${datamanager_mail}
     ...                                               ${researcher_mail}
@@ -221,7 +237,7 @@ Metadata Form Epos-msl-1 Regression Test
     Researcher Completes Epos-msl-1 Metadata Form
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
-    ...                                               ${timestamp}epos-msl-1
+    ...                                               ${timestamp}-epos-msl-1
 
 Check Banner, Theme And Terms And Conditions
     [Documentation]    As an administrator, check if you can edit banners, themes and terms and conditions.

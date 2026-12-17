@@ -266,6 +266,15 @@ Save And Close Metadata Form
     Wait Until Element Is Visible And Highlight       //div[contains(text(), "Updated metadata")]
     Click Element And Highlight                       //a[@title="Close metadata form"]
 
+Fill In Core-2 Metadata Form
+    Empty Metadata Form
+    Fill In Title And Description
+    Fill In Discipline
+    Fill In Keywords                                  schema=core-2
+    Fill In Data Classification
+    Fill In Creator
+    Save And Close Metadata Form                      required_fields=13
+
 Fill In Default-3 Metadata Form
     Empty Metadata Form
     Fill In Title And Description
