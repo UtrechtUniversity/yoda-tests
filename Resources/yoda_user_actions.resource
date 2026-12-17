@@ -132,10 +132,7 @@ Researcher Submits For Publication
 Researcher Verifies New Version Of Data Package
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Go To Notifications
-    Click Element And Highlight
-    ...                                               //p[contains(text(), "Data package published")]/../../small[contains(text(), "research-tqs${timestamp}")][1]
-    Wait Until Element Is Visible And Highlight       //span[contains(text(), "Published")]
+    Select Published Research                         ${timestamp}
     # Verify there are ≥ 2 rows in the versions table
     ${version_rows: int}=                             Get Element Count
     ...                                               //div[contains(@class, 'version')]//table[contains(@class, 'table')]//tbody/tr

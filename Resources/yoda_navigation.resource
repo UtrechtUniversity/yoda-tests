@@ -267,10 +267,8 @@ Select Rejected Research
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Rejected")]
 
 Select Published Research
-    [Arguments]                                       ${Timestamp}
-    Click Element And Highlight
-    ...                                               //p[contains(text(), 'Data package published')]/../following-sibling::*[contains(text(), 'research-tqs${Timestamp}')][1]
-    Wait Until Element Is Visible And Highlight       //span[contains(text(), "Published")]
+    [Arguments]                                       ${timestamp}
+    Wait Until Keyword Succeeds                       3 min     10s                      Open Package From Notification                    Data package published                            Published                ${timestamp}
 
 Data Manager Accepts Submission
     [Arguments]                                       ${Timestamp}
@@ -281,19 +279,8 @@ Data Manager Accepts Submission
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Accepted")]
 
 Submit For Publication
-    [Arguments]                                       ${Timestamp}
-    ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible And Highlight
-    ...                                               //p[contains(text(), "Data package secured in vault")]/../../small[contains(text(), "research-tqs${Timestamp}")][1]
-    WHILE    not ${status}    limit=3 minutes
-        Reload Page
-        Sleep                                             5s
-        ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-        ...                                               //p[contains(text(), "Data package secured in vault")]/../../small[contains(text(), "research-tqs${Timestamp}")][1]
-    END
-    # Sleep    15
-    # Reload Page
-    Click Element And Highlight                       //p[contains(text(), "Data package secured in vault")]/../../small[contains(text(), "research-tqs${Timestamp}")][1]
-    Wait Until Element Is Visible And Highlight       //span[contains(text(), "Unpublished")]
+    [Arguments]                                       ${timestamp}
+    Wait Until Keyword Succeeds                       3 min     10s                      Open Package From Notification                    Data package secured in vault                     Unpublished              ${timestamp}
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Submit for publication")]
     Wait Until Element Is Visible And Highlight       //label[contains(text(), "New publication")]
@@ -305,6 +292,12 @@ Submit For Publication
         Click Element                                     //input[@id="previousVersion1"]
     END
     Click Element And Highlight                       //button[contains(text(), "Next")]
+
+Open Package From Notification
+    [Arguments]                                       ${message}                         ${status}                ${timestamp}
+    Go To Notifications
+    Click Element And Highlight                       (//p[contains(text(), "${message}")]/../../small[contains(text(), "research-tqs${timestamp}")])[1]
+    Wait Until Element Is Visible                     //span[@id="statusBadge" and normalize-space(.)="${status}"]                         timeout=10s
 
 Accept Terms And Conditions
     Wait Until Element Is Visible And Highlight       //div[@id="confirmAgreementConditions"]//div[@class="modal-content"]
