@@ -1,5 +1,5 @@
-from robot.api.deco import keyword
 import urllib3
+from robot.api.deco import keyword
 
 @keyword("Ignore Warning")
 def ingore_warning():

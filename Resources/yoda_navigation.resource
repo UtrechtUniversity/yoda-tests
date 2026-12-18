@@ -101,23 +101,20 @@ Select Research Folder
     [Arguments]                                       ${timestamp}
     ${group_link: str}                                Set Variable                       //a[normalize-space(.)="research-tqs${timestamp}"]
     Click Element And Highlight                       //a[@href="/research/browse"]
-    ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${group_link}            5s
-    WHILE    not ${found}    limit=10 minutes
+    ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${group_link}            500ms
+    WHILE    not ${found}    limit=1 minute
         Click Element And Highlight                       ${clickable_button_next}
-        ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${group_link}            5s
+        ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${group_link}            500ms
     END
     Click Element And Highlight                       ${group_link}
 
 Select Vault Research Folder
     [Arguments]                                       ${Timestamp}
-    Sleep                                             5s
-    ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-    ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
-    WHILE    not ${status}    limit=10 minutes
+    ${vault_link: str}                                Set Variable                       //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
+    ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${vault_link}            500ms
+    WHILE    not ${found}    limit=1 minute
         Click Element And Highlight                       ${clickable_button_next}
-        Sleep                                             5s
-        ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-        ...                                               //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
+        ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${vault_link}            500ms
     END
     ${folder_link: str}                               Set Variable                       (//a[contains(@href, '?dir=')])[last()]
     Click Element And Highlight                       ${folder_link}
@@ -145,17 +142,15 @@ Sort Notifications To Oldest On Top
 
 Copy Datapackage To Research Space
     [Arguments]                                       ${timestamp}
+    ${group_link: str}                                Set Variable                       //a[@data-path="/research-tqs${timestamp}"]
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Copy datapackage to research space")]
-    ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible And Highlight
-    ...                                               //a[@data-path="/research-tqs${timestamp}"]
-    WHILE    not ${status}    limit=10 minutes
+    ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible                     ${group_link} 500ms
+    WHILE    not ${status}    limit=1 minute
         Click Element And Highlight                       ${clickable_button_next}
-        Sleep                                             5s
-        ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-        ...                                               //a[@data-path="/research-tqs${timestamp}"]
+        ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible                     ${group_link}            500ms
     END
-    Click Element And Highlight                       //a[@data-path="/research-tqs${timestamp}"]
+    Click Element And Highlight                       ${group_link}
     Click Element And Highlight                       //button[@id="btn-copy-package"]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Datapackage successfully")]
 
@@ -172,13 +167,12 @@ Verify Research Space Is Unlocked
 Verify Datapackage Copied
     [Arguments]                                       ${timestamp}
     Click Element And Highlight                       //a[contains(text(), "Go to research area")]
-    ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible And Highlight
-    ...                                               //a[contains(@data-path, "/research-tqs${timestamp}/research-tqs")]
-    WHILE    not ${status}    limit=10 minutes
+    ${folder_link: str}                               Set Variable                       //a[contains(@data-path, "/research-tqs${timestamp}/research-tqs")]
+    ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible                     ${folder_link} 500ms
+
+    WHILE    not ${status}    limit=2 minutes
         Reload Page
-        Sleep                                             5s
-        ${status: bool}                                   Run Keyword And Return Status      Element Should Be Visible
-        ...                                               //a[contains(@data-path, "/research-tqs${timestamp}/research-tqs")]
+        ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible                     ${folder_link} 5s
     END
 
 Verify Datapackage Locked

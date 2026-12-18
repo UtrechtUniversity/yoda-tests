@@ -51,7 +51,7 @@ Functional Admin Creates Simple Research Group
 Group Manager Has Viewer Rights Only
     [Arguments]                                       ${groupmanager_mail}               ${groupmanager_id}       ${timestamp}
     Login Local Yoda                                  ${groupmanager_mail}               ${groupmanager_id}
-    Select research folder                            ${timestamp}
+    Select Research Folder                            ${timestamp}
     Verify User Has No Action Rights
     Logout Yoda
 
@@ -93,7 +93,7 @@ Data Manager Rejects Submission
 Researcher Completes Core-2 Metadata Form
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Select research folder                            ${timestamp}
+    Select Research Folder                            ${timestamp}
     Access Metadata Form
     Fill In Core-2 Metadata Form
     Logout Yoda
@@ -101,7 +101,7 @@ Researcher Completes Core-2 Metadata Form
 Researcher Completes Default-3 Metadata Form
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Select research folder                            ${timestamp}
+    Select Research Folder                            ${timestamp}
     Access Metadata Form
     Fill In Default-3 Metadata Form
     Logout Yoda
@@ -109,7 +109,7 @@ Researcher Completes Default-3 Metadata Form
 Researcher Completes Epos-msl-1 Metadata Form
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Select research folder                            ${timestamp}
+    Select Research Folder                            ${timestamp}
     Access Metadata Form
     Fill In Epos-msl-1 Metadata Form
     Logout Yoda
@@ -161,7 +161,7 @@ Data Manager Approves Publication
 Researcher Copies Datapackage From Vault To Research Space
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
-    Select research folder                            ${timestamp}
+    Select Research Folder                            ${timestamp}
     Lock Research Space
     Go To Vault
     Select Vault Research Folder                      ${timestamp}

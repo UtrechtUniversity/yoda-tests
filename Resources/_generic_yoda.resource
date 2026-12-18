@@ -32,12 +32,6 @@ Input Text And Highlight
     SeleniumLibrary.Wait Until Element Is Visible     ${xpath}
     SeleniumLibrary.Input Text                        ${xpath}                           ${value}
 
-Input Password And Highlight
-    [Arguments]                                       ${xpath}                           ${value}
-    Set Selenium Timeout                              60s
-    SeleniumLibrary.Wait Until Element Is Visible     ${xpath}
-    SeleniumLibrary.Input Password                    ${xpath}                           ${value}
-
 Wait Until Element Is Visible And Highlight
     [Arguments]                                       ${xpath}
     Set Selenium Timeout                              60s
