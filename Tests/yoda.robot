@@ -192,6 +192,7 @@ Second Publication Flow Regression Test
     ...                                               ${timestamp}secondversion
 
 Metadata Form Core-2 Regression Test
+    [Documentation]    Fill in core-2 metadata schema.
     Functional Admin Creates Simple Research Group
     ...                                               ${admin_user_mail}
     ...                                               ${admin_user_id}
@@ -208,6 +209,7 @@ Metadata Form Core-2 Regression Test
     ...                                               ${timestamp}-core-2
 
 Metadata Form Default-3 Regression Test
+    [Documentation]    Fill in default-3 metadata schema.
     Functional Admin Creates Simple Research Group
     ...                                               ${admin_user_mail}
     ...                                               ${admin_user_id}
@@ -224,6 +226,7 @@ Metadata Form Default-3 Regression Test
     ...                                               ${timestamp}-default-3
 
 Metadata Form Epos-msl-1 Regression Test
+    [Documentation]    Fill in epos-msl-1 metadata schema.
     Functional Admin Creates Simple Research Group
     ...                                               ${admin_user_mail}
     ...                                               ${admin_user_id}
