@@ -107,6 +107,7 @@ Fill In Version
     Input Text And Highlight                          ${version}                         ${version_value}
 
 Fill In Collection Period
+    Click Element And Highlight                       ${collected_start_date}
     Fill In Date Field                                field=${collected_start_date}
     Fill In Date Field                                field=${collected_end_date}
 
