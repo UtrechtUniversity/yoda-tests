@@ -4,9 +4,6 @@ Library    DateTime
 Library    OperatingSystem
 Library    String
 Library    SeleniumLibrary
-# Resource    ../../../Common/Web/browser.resource
-# Resource    ../../../Common/Web/browser_helper.resource
-# Resource    ../../../Common/Generators/timestamp.resource
 
 
 *** Variables ***
@@ -21,24 +18,24 @@ Run Suite Initialization
     Set Suite Variable                                ${timestamp}                       ${calendar_date}
 
 Click Element And Highlight
-    [Arguments]                                       ${xpath}
+    [Arguments]                                       ${xpath: str}
     SeleniumLibrary.Wait Until Element Is Visible     ${xpath}                           timeout=${ELEMENT_TIMEOUT}
     SeleniumLibrary.Click Element                     ${xpath}
     Sleep                                             1s
 
 Input Text And Highlight
-    [Arguments]                                       ${xpath}                           ${value}
+    [Arguments]                                       ${xpath: str}                      ${value: str}
     Set Selenium Timeout                              60s
     SeleniumLibrary.Wait Until Element Is Visible     ${xpath}
     SeleniumLibrary.Input Text                        ${xpath}                           ${value}
 
 Wait Until Element Is Visible And Highlight
-    [Arguments]                                       ${xpath}
+    [Arguments]                                       ${xpath: str}
     Set Selenium Timeout                              60s
     SeleniumLibrary.Wait Until Element Is Visible     ${xpath}
 
 Put Into View And Click
-    [Arguments]                                       ${xpath}
+    [Arguments]                                       ${xpath: str}
     Wait Until Element Is Visible                     ${xpath}
     ${x: int}=                                        Get Horizontal Position            ${xpath}
     ${y: int}=                                        Get Vertical Position              ${xpath}
@@ -47,7 +44,7 @@ Put Into View And Click
     Click Element                                     ${xpath}
 
 Put Into View And Input Text
-    [Arguments]                                       ${xpath}                           ${value}
+    [Arguments]                                       ${xpath: str}                      ${value: str}
     Wait Until Element Is Visible                     ${xpath}
     ${x: int}=                                        Get Horizontal Position            ${xpath}
     ${y: int}=                                        Get Vertical Position              ${xpath}

@@ -55,7 +55,7 @@ ${contact_identifier_value}                    https://orcid.org/0009-0005-4692-
 
 *** Keywords ***
 Fill In Date Field
-    [Arguments]                                       ${field}
+    [Arguments]                                       ${field: str}
     ${day: str}                                       DateTime.Get Current Date          result_format=%d
     ${month: str}                                     DateTime.Get Current Date          result_format=%m
     ${year: str}                                      DateTime.Get Current Date          result_format=%Y
@@ -69,7 +69,7 @@ Fill In Date Field
     END
 
 Fill In Enum Field
-    [Arguments]                                       ${field}                           ${option}
+    [Arguments]                                       ${field: str}                      ${option: str}
     ${input: str}                                     Set Variable                       xpath=//fieldset[.//legend[normalize-space(.)='${field}*']]//input[@role='combobox'] | //label[normalize-space(.)='${field}*']/following-sibling::div//input[@role='combobox']
 
     Click Element And Highlight                       ${input}
@@ -130,7 +130,7 @@ Fill In Geolocation Period Covered
     Fill In Date Field                                field=${geolocation_period_covered_end_date}
 
 Fill In Keywords
-    [Arguments]                                       ${schema}
+    [Arguments]                                       ${schema: str}
     IF    $schema == "epos-msl-1"
         Click Element And Highlight                       //div[@class="ant-select-selector"]
         Click Element And Highlight                       //span[contains(text(), "${epos_keyword_1_value}")]/../../span/span/*
@@ -143,7 +143,7 @@ Fill In Keywords
     END
 
 Fill In Related Resource
-    [Arguments]                                       ${schema}
+    [Arguments]                                       ${schema: str}
     IF    $schema == "epos-msl-1"
         ${relation_type: str}                             Set Variable                       //input[@id="react-select-5-input"]
         ${relation_identifier: str}                       Set Variable                       //input[@id="react-select-6-input"]
@@ -167,7 +167,7 @@ Fill In Collection Name
     Input Text And Highlight                          ${collection_name}                 ${collection_name_value}
 
 Fill In Funding
-    [Arguments]                                       ${schema}
+    [Arguments]                                       ${schema: str}
     IF    $schema == "epos-msl-1"
         Input Text And Highlight                          //input[@id="yoda_Funding_Reference_0_Funder_Reference"]    ${funding_reference_value}
     END

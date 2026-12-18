@@ -85,11 +85,11 @@ Go To Research
     Click Element And Highlight                       //a[contains(text(), "Go to research")]
 
 Select Root Test Category
-    [Arguments]                                       ${roottestcategory}
+    [Arguments]                                       ${roottestcategory: str}
     Put Into View And Click                           //div[@data-name="${roottestcategory}"]/a/i
 
 Search For Research Folder
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     Click Element And Highlight                       //span[@id="top_search_concept"]
     Click Element And Highlight                       //a[(contains(text(), "Search by folder"))]
     Input Text And Highlight                          //input[@class="form-control top-search-term"]              research-tqs${timestamp}
@@ -98,7 +98,7 @@ Search For Research Folder
     Click Element And Highlight                       //a[@href="/research/?dir=%2Fresearch-tqs${timestamp}"]
 
 Select Research Folder
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     ${group_link: str}                                Set Variable                       //a[normalize-space(.)="research-tqs${timestamp}"]
     Click Element And Highlight                       //a[@href="/research/browse"]
     ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${group_link}            500ms
@@ -109,8 +109,8 @@ Select Research Folder
     Click Element And Highlight                       ${group_link}
 
 Select Vault Research Folder
-    [Arguments]                                       ${Timestamp}
-    ${vault_link: str}                                Set Variable                       //a[contains(@href, "?dir=%2Fvault-tqs${Timestamp}")]
+    [Arguments]                                       ${timestamp: str}
+    ${vault_link: str}                                Set Variable                       //a[contains(@href, "?dir=%2Fvault-tqs${timestamp}")]
     ${found: bool}                                    Run Keyword And Return Status      Wait Until Element Is Visible                     ${vault_link}            500ms
     WHILE    not ${found}    limit=1 minute
         Click Element And Highlight                       ${clickable_button_next}
@@ -141,7 +141,7 @@ Sort Notifications To Oldest On Top
     Should Be Equal As Strings                        ${datetime_list}                   ${sorted_list}
 
 Copy Datapackage To Research Space
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     ${group_link: str}                                Set Variable                       //a[@data-path="/research-tqs${timestamp}"]
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Copy datapackage to research space")]
@@ -165,7 +165,7 @@ Verify Research Space Is Unlocked
     Click Element And Highlight                       //a[contains(text(), "Go to vault")]
 
 Verify Datapackage Copied
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     Click Element And Highlight                       //a[contains(text(), "Go to research area")]
     ${folder_link: str}                               Set Variable                       //a[contains(@data-path, "/research-tqs${timestamp}/research-tqs")]
     ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible                     ${folder_link} 500ms
@@ -176,7 +176,7 @@ Verify Datapackage Copied
     END
 
 Verify Datapackage Locked
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Copy datapackage to research space")]
     ${status: bool}                                   Run Keyword And Return Status      Wait Until Element Is Visible And Highlight
@@ -194,7 +194,7 @@ Verify Datapackage Locked
     ...                                               //button[contains(text(), "Copy package to research area")]/../button[contains(text(), "Close")]
 
 Delete Copied Datapackage
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     Click Element And Highlight                       //button[starts-with(@data-name, "research-tqs${timestamp}")]
     Click Element And Highlight
     ...                                               //a[starts-with(@data-name, "research-tqs${timestamp}") and (@title="Delete this file")]
@@ -247,33 +247,33 @@ Lock Research Space
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Locked")]
 
 Rejects Submission
-    [Arguments]                                       ${Timestamp}
-    Click Element And Highlight                       //p[contains(text(), 'Data package submitted for the vault')]/../following-sibling::*[contains(text(), 'research-tqs${Timestamp}')]
+    [Arguments]                                       ${timestamp: str}
+    Click Element And Highlight                       //p[contains(text(), 'Data package submitted for the vault')]/../following-sibling::*[contains(text(), 'research-tqs${timestamp}')]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Submitted")]
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Reject")]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Rejected")]
 
 Select Rejected Research
-    [Arguments]                                       ${Timestamp}
+    [Arguments]                                       ${timestamp: str}
     Click Element And Highlight
-    ...                                               //p[contains(text(), 'Data package rejected for vault')]/../following-sibling::*[contains(text(), 'research-tqs${Timestamp}')]
+    ...                                               //p[contains(text(), 'Data package rejected for vault')]/../following-sibling::*[contains(text(), 'research-tqs${timestamp}')]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Rejected")]
 
 Select Published Research
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     Wait Until Keyword Succeeds                       3 min     10s                      Open Package From Notification                    Data package published                            Published                ${timestamp}
 
 Data Manager Accepts Submission
-    [Arguments]                                       ${Timestamp}
-    Click Element And Highlight                       //p[contains(text(), "Data package submitted for the vault")]/../../small[contains(text(), "research-tqs${Timestamp}")][1]
+    [Arguments]                                       ${timestamp: str}
+    Click Element And Highlight                       //p[contains(text(), "Data package submitted for the vault")]/../../small[contains(text(), "research-tqs${timestamp}")][1]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Submitted")]
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Accept")]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Accepted")]
 
 Submit For Publication
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     Wait Until Keyword Succeeds                       3 min     10s                      Open Package From Notification                    Data package secured in vault                     Unpublished              ${timestamp}
     Click Element And Highlight                       ${clickable_button_actionmenu}
     Click Element And Highlight                       //a[contains(text(), "Submit for publication")]
@@ -288,7 +288,7 @@ Submit For Publication
     Click Element And Highlight                       //button[contains(text(), "Next")]
 
 Open Package From Notification
-    [Arguments]                                       ${message}                         ${status}                ${timestamp}
+    [Arguments]                                       ${message: str}                    ${status: str}           ${timestamp: str}
     Go To Notifications
     Click Element And Highlight                       (//p[contains(text(), "${message}")]/../../small[contains(text(), "research-tqs${timestamp}")])[1]
     Wait Until Element Is Visible                     //span[@id="statusBadge" and normalize-space(.)="${status}"]                         timeout=10s
@@ -299,7 +299,7 @@ Accept Terms And Conditions
     Click Element And Highlight                       //button[contains(text(), "Confirm agreement")]
 
 Approve And Publish
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     Click Element And Highlight                       //p[contains(text(), "Data package submitted for publication")]/../../small[contains(text(), "research-tqs${timestamp}")]
     Wait Until Element Is Visible And Highlight       //span[contains(text(), "Submitted for publication")]
     Click Element And Highlight                       ${clickable_button_actionmenu}
@@ -357,26 +357,26 @@ Create And Verify Banner
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Banner removed successfully")]]
 
 Select Theme
-    [Arguments]                                       ${theme}
+    [Arguments]                                       ${theme: str}
     Click Element And Highlight                       //select[@id="admin-theme-selection"]
     Click Element And Highlight                       //option[@value="${theme}"]
     Click Element And Highlight                       //button[@id="admin-set-theme"]
     Wait Until Element Is Visible And Highlight       //div[text()[contains(.,"Theme changed successfully.")]]
 
 Check Theme Color Of Button
-    [Arguments]                                       ${themecolor}
+    [Arguments]                                       ${themecolor: str}
     ${color: str}                                     Execute JavaScript
     ...                                               return window.getComputedStyle(document.querySelector('#admin-set-theme')).getPropertyValue('--bs-btn-bg').trim();
     Should Be Equal                                   /${color}                          ${themecolor}
 
 Check Color Of Danger Banner
-    [Arguments]                                       ${bannercolor}
+    [Arguments]                                       ${bannercolor: str}
     ${color: str}                                     Execute JavaScript
     ...                                               return window.getComputedStyle(document.querySelector('div[role="alert"]')).getPropertyValue('--bs-danger').trim();
     Should Be Equal                                   /${color}                          ${bannercolor}
 
 Check Color Of Warning Banner
-    [Arguments]                                       ${bannercolor}
+    [Arguments]                                       ${bannercolor: str}
     ${color: str}                                     Execute JavaScript
     ...                                               return window.getComputedStyle(document.querySelector('div[role="alert"]')).getPropertyValue('--bs-warning').trim();
     Should Be Equal                                   /${color}                          ${bannercolor}

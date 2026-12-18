@@ -14,7 +14,6 @@ ignore = [
     "sleep-keyword-used",
     "too-long-test-case",
     "ANN01",
-    "ANN02",
     "ANN03",
     "COM06",
     "LEN34",

@@ -12,14 +12,14 @@ ${create_group_submit}             //input[@id="f-group-create-submit"]
 
 *** Keywords ***
 Check And Delete Datamanager Group
-    [Arguments]                                       ${test_main_category}
+    [Arguments]                                       ${test_main_category: str}
     Put Into View And Click                           //div[@data-name="${test_main_category}"]/a/i
     ${status: bool}                                   Run Keyword And Return Status
     ...                                               Click Element And Highlight        //a[@data-name="datamanager-${test_main_category}"]
     IF    ${status}    Remove Group    datamanager-${test_main_category}
 
 Create Group
-    [Arguments]                                       ${grouptype}                       ${test_main_category}    ${test_subcategory}      ${timestamp}             ${schema}
+    [Arguments]                                       ${grouptype: str}                  ${test_main_category: str}                        ${test_subcategory: str}                          ${timestamp: str}        ${schema: str}
     ${day: str}                                       DateTime.Get Current Date          result_format=%d
     ${month: str}                                     DateTime.Get Current Date          result_format=%m
     ${next_year: str}                                 DateTime.Get Current Date          result_format=%Y         increment=366 days
@@ -74,23 +74,23 @@ Create Group
     ...                                               Group creation confirmation was not displayed within 10 seconds
 
 Select Group
-    [Arguments]                                       ${datamanagergroup}
+    [Arguments]                                       ${datamanagergroup: str}
     Click Element And Highlight                       //a[contains(text(), "${datamanagergroup}")]
 
 Select Metadata Schema
-    [Arguments]                                       ${schema}
+    [Arguments]                                       ${schema: str}
     Click Element And Highlight                       //label[contains(text(),'Metadata schema')]/../div[1]
     Wait Until Element Is Visible                     ${select2_search_field}
     Input Text And Highlight                          ${select2_search_field}            ${schema}
     Click Element And Highlight                       //ul/li/span[contains(text(),'${schema}')]
 
 Select Group Type
-    [Arguments]                                       ${grouptype}
+    [Arguments]                                       ${grouptype: str}
     Click Element And Highlight                       //button[@id="f-group-create-prefix-button"]
     Click Element And Highlight                       //a[@data-value="${grouptype}"]
 
 Add User To Group
-    [Arguments]                                       ${name}                            ${email}                 ${groupname}
+    [Arguments]                                       ${name: str}                       ${email: str}            ${groupname: str}
     Put Into View And Click                           //a[@data-name="${groupname}"]
     Click Element And Highlight                       //span[contains(text(), "Click here to add a user...")]
     Input Text And Highlight                          ${select2_search_field}            ${name}
@@ -98,11 +98,11 @@ Add User To Group
     Click Element And Highlight                       //input[@id="f-user-create-submit"]
 
 Select User
-    [Arguments]                                       ${email}
+    [Arguments]                                       ${email: str}
     Click Element And Highlight                       //a[starts-with(@data-name, "${email}")]/input
 
 Remove User From Group
-    [Arguments]                                       ${email}
+    [Arguments]                                       ${email: str}
     #    Last user added is automatically selected after addition
     #    To select other checkboxes:    //a[starts-with(@data-name, "${email}")]/input
     Click Element And Highlight                       //a[@id="btn-remove-user-from-group"]
@@ -113,14 +113,14 @@ Remove User From Group
 Remove Group
     #    Last group added is automatically selected after addition
     #    To select other checkboxes:    //a[contains(text(), "${groupname}" )]
-    [Arguments]                                       ${groupname}
+    [Arguments]                                       ${groupname: str}
     Click Element And Highlight                       //a[contains(text(), "Remove group")]
     Wait Until Element Is Visible And Highlight       //h5[contains(text(), "Confirm group removal")]
     Click Element And Highlight                       //button[@id="f-group-delete"]
     Wait Until Element Is Visible And Highlight       //div[contains(text(), "Removed group ${groupname}")]
 
 Add Role To User
-    [Arguments]                                       ${role}
+    [Arguments]                                       ${role: str}
     #    Last user added is automatically selected after addition
     #    To select other checkboxes:    //a[starts-with(@data-name, "${email}")]/input
     Put Into View And Click                           //a[@title="${role}"]

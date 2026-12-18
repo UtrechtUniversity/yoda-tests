@@ -12,15 +12,15 @@ ${DOWNLOAD_DIR}    %{HOME}${/}Downloads
 
 *** Keywords ***
 Functional Admin Creates Group, Adds Users And Roles
-    [Arguments]                                       ${admin_user_mail}
-    ...                                               ${admin_user_id}
-    ...                                               ${test_main_category}
-    ...                                               ${test_subcategory}
-    ...                                               ${timestamp}
-    ...                                               ${schema}
-    ...                                               ${datamanager_mail}
-    ...                                               ${researcher_mail}
-    ...                                               ${groupmanager_mail}
+    [Arguments]                                       ${admin_user_mail: str}
+    ...                                               ${admin_user_id: str}
+    ...                                               ${test_main_category: str}
+    ...                                               ${test_subcategory: str}
+    ...                                               ${timestamp: str}
+    ...                                               ${schema: str}
+    ...                                               ${datamanager_mail: str}
+    ...                                               ${researcher_mail: str}
+    ...                                               ${groupmanager_mail: str}
     # Login Yoda    ${admin_user_mail}    ${admin_user_id}
     Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
     Go To Group Manager
@@ -33,14 +33,14 @@ Functional Admin Creates Group, Adds Users And Roles
     Logout Yoda
 
 Functional Admin Creates Simple Research Group
-    [Arguments]                                       ${admin_user_mail}
-    ...                                               ${admin_user_id}
-    ...                                               ${test_main_category}
-    ...                                               ${test_subcategory}
-    ...                                               ${timestamp}
-    ...                                               ${schema}
-    ...                                               ${datamanager_mail}
-    ...                                               ${researcher_mail}
+    [Arguments]                                       ${admin_user_mail: str}
+    ...                                               ${admin_user_id: str}
+    ...                                               ${test_main_category: str}
+    ...                                               ${test_subcategory: str}
+    ...                                               ${timestamp: str}
+    ...                                               ${schema: str}
+    ...                                               ${datamanager_mail: str}
+    ...                                               ${researcher_mail: str}
     Login Local Yoda                                  ${admin_user_mail}                 ${admin_user_id}
     Go To Group Manager
     Create Group                                      research-                          ${test_main_category}    ${test_subcategory}      ${timestamp}             ${schema}
@@ -49,14 +49,14 @@ Functional Admin Creates Simple Research Group
     Logout Yoda
 
 Group Manager Has Viewer Rights Only
-    [Arguments]                                       ${groupmanager_mail}               ${groupmanager_id}       ${timestamp}
+    [Arguments]                                       ${groupmanager_mail: str}          ${groupmanager_id: str}                           ${timestamp: str}
     Login Local Yoda                                  ${groupmanager_mail}               ${groupmanager_id}
     Select Research Folder                            ${timestamp}
     Verify User Has No Action Rights
     Logout Yoda
 
 Researcher Uploads Data To Package And Submits For The Vault
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail: str}            ${researcher_id: str}    ${timestamp: str}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Search For Research Folder                        ${timestamp}
     Upload File
@@ -64,7 +64,7 @@ Researcher Uploads Data To Package And Submits For The Vault
     Logout Yoda
 
 Researcher Re-Submits Data Package For Acceptance To Vault
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail: str}            ${researcher_id: str}    ${timestamp: str}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Go To Notifications
     Select Rejected Research                          ${timestamp}
@@ -73,7 +73,7 @@ Researcher Re-Submits Data Package For Acceptance To Vault
     Logout Yoda
 
 Researcher Submits New Version Data Package For The Vault
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail: str}            ${researcher_id: str}    ${timestamp: str}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Go To Notifications
     Select Published Research                         ${timestamp}
@@ -83,7 +83,7 @@ Researcher Submits New Version Data Package For The Vault
     Logout Yoda
 
 Data Manager Rejects Submission
-    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
+    [Arguments]                                       ${datamanager_mail: str}           ${datamanager_id: str}                            ${timestamp: str}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
     Go To Notifications
     Rejects Submission                                ${timestamp}
@@ -91,7 +91,7 @@ Data Manager Rejects Submission
     Logout Yoda
 
 Researcher Completes Core-2 Metadata Form
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail: str}            ${researcher_id: str}    ${timestamp: str}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Select Research Folder                            ${timestamp}
     Access Metadata Form
@@ -99,7 +99,7 @@ Researcher Completes Core-2 Metadata Form
     Logout Yoda
 
 Researcher Completes Default-3 Metadata Form
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail: str}            ${researcher_id: str}    ${timestamp: str}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Select Research Folder                            ${timestamp}
     Access Metadata Form
@@ -107,7 +107,7 @@ Researcher Completes Default-3 Metadata Form
     Logout Yoda
 
 Researcher Completes Epos-msl-1 Metadata Form
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail: str}            ${researcher_id: str}    ${timestamp: str}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Select Research Folder                            ${timestamp}
     Access Metadata Form
@@ -115,14 +115,14 @@ Researcher Completes Epos-msl-1 Metadata Form
     Logout Yoda
 
 Data Manager Accepts Submission For The Vault
-    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
+    [Arguments]                                       ${datamanager_mail: str}           ${datamanager_id: str}                            ${timestamp: str}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
     Go To Notifications
     Data Manager Accepts Submission                   ${timestamp}
     Logout Yoda
 
 Researcher Submits For Publication
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail: str}            ${researcher_id: str}    ${timestamp: str}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Go To Notifications
     Submit For Publication                            ${timestamp}
@@ -130,7 +130,7 @@ Researcher Submits For Publication
     Logout Yoda
 
 Researcher Verifies New Version Of Data Package
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail: str}            ${researcher_id: str}    ${timestamp: str}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Select Published Research                         ${timestamp}
     # Verify there are ≥ 2 rows in the versions table
@@ -141,7 +141,7 @@ Researcher Verifies New Version Of Data Package
     Logout Yoda
 
 Data Manager Approves Publication And Edits Metadata
-    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp: str}
+    [Arguments]                                       ${datamanager_mail: str}           ${datamanager_id: str}                            ${timestamp: str}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
     Go To Notifications
     Approve And Publish                               ${timestamp}
@@ -152,14 +152,14 @@ Data Manager Approves Publication And Edits Metadata
     Logout Yoda
 
 Data Manager Approves Publication
-    [Arguments]                                       ${datamanager_mail}                ${datamanager_id}        ${timestamp}
+    [Arguments]                                       ${datamanager_mail: str}           ${datamanager_id: str}                            ${timestamp: str}
     Login Local Yoda                                  ${datamanager_mail}                ${datamanager_id}
     Go To Notifications
     Approve And Publish                               ${timestamp}
     Logout Yoda
 
 Researcher Copies Datapackage From Vault To Research Space
-    [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
+    [Arguments]                                       ${researcher_mail: str}            ${researcher_id: str}    ${timestamp: str}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Select Research Folder                            ${timestamp}
     Lock Research Space
@@ -174,7 +174,7 @@ Researcher Copies Datapackage From Vault To Research Space
     Logout Yoda
 
 Sort And Clear Notifications
-    [Arguments]                                       ${user_mail}                       ${user_id}
+    [Arguments]                                       ${user_mail: str}                  ${user_id: str}
     Login Local Yoda                                  ${user_mail}                       ${user_id}
     Go To Notifications
     Click Element And Highlight                       //button[contains(text(), 'Sort order')]
@@ -185,7 +185,7 @@ Sort And Clear Notifications
     Logout Yoda
 
 View Statistics
-    [Arguments]                                       ${user_mail}                       ${user_id}               ${timestamp}
+    [Arguments]                                       ${user_mail: str}                  ${user_id: str}          ${timestamp: str}
     Login Local Yoda                                  ${user_mail}                       ${user_id}
     Go To Statistics
     Check Statistics                                  ${timestamp}
@@ -208,14 +208,14 @@ Check GoCommands Data
     Should Be Equal As Strings                        ${value_irods_user_clean}          ${user_stripped}
 
 Wait For Downloaded File
-    [Arguments]                                       ${file_name}                       ${timeout}=30s
+    [Arguments]                                       ${file_name: str}                  ${timeout: str}=30s
     ${downloaded_file: str}=                          Set Variable                       ${DOWNLOAD_DIR}/${file_name}
     Wait Until Created                                ${downloaded_file}                 ${timeout}
     Wait Until Keyword Succeeds                       ${timeout}                         1s                       File Should Not Be Empty                          ${downloaded_file}
     RETURN                                            ${downloaded_file}
 
 Get Latest Downloaded File
-    [Arguments]                                       ${pattern}=*                       ${timeout}=30s
+    [Arguments]                                       ${pattern: str}=*                  ${timeout: str}=30s
     Wait Until Keyword Succeeds                       ${timeout}                         1s                       Latest Downloaded File Should Exist               ${pattern}
     ${files: list}=                                   List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
     Sort List                                         ${files}
@@ -223,18 +223,18 @@ Get Latest Downloaded File
     RETURN                                            ${DOWNLOAD_DIR}/${latest_file}
 
 Latest Downloaded File Should Exist
-    [Arguments]                                       ${pattern}=*
+    [Arguments]                                       ${pattern: str}=*
     ${files: str}=                                    List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
     Should Not Be Empty                               ${files}
 
 Read Downloaded Text File
-    [Arguments]                                       ${file_name}                       ${timeout}=30s
+    [Arguments]                                       ${file_name: str}                  ${timeout: str}=30s
     ${downloaded_file: str}=                          Wait For Downloaded File           ${file_name}             ${timeout}
     ${content: str}=                                  Get File                           ${downloaded_file}
     RETURN                                            ${content}
 
 Read Latest Downloaded Text File
-    [Arguments]                                       ${pattern}=*                       ${timeout}=30s
+    [Arguments]                                       ${pattern: str}=*                  ${timeout: str}=30s
     ${downloaded_file: str}=                          Get Latest Downloaded File         ${pattern}               ${timeout}
     ${content: str}=                                  Get File                           ${downloaded_file}
     RETURN                                            ${content}
@@ -244,7 +244,7 @@ List Downloaded Files
     Log Many                                          ${files}
 
 Delete Downloaded Files
-    [Arguments]                                       ${pattern}=*
+    [Arguments]                                       ${pattern: str}=*
     ${files: list}=                                   List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
     FOR    ${file}    IN    @{files}
         Remove File                                       ${DOWNLOAD_DIR}/${file}
@@ -270,7 +270,7 @@ Download And Check CSV File
     Should Contain                                    ${csv_text}                        category
 
 Check Statistics
-    [Arguments]                                       ${timestamp}
+    [Arguments]                                       ${timestamp: str}
     Wait Until Element Is Visible And Highlight       //div[@id="messages"]/following-sibling::h1[text()="Statistics"]
     Wait Until Element Is Visible And Highlight       //p[@class="placeholder-text" and contains(text(),"Please select a group")]
     # We check that element //div[@id="storage-chart"]/canvas is displayed
