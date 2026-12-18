@@ -286,14 +286,3 @@ Check Statistics
 Check Category Statistics
     Wait Until Element Is Visible And Highlight       //div[contains(text(), "Category statistic")]
     Download And Check CSV File
-
-# Clean Yoda
-#    [Arguments]    ${admin_user_mail}    ${admin_user_id}    ${test_main_category}    ${datamanager_mail}
-#    Login Yoda    ${admin_user_mail}    ${admin_user_id}
-#    Go To Group Manager
-#    Select Root Test Category    ${test_main_category}
-#    Select Group    datamanager-${test_main_category}
-#    Select User    ${datamanager_mail}
-#    Remove User From Group    ${datamanager_mail}
-#    Remove Group    datamanager-${test_main_category}
-#    Logout Yoda

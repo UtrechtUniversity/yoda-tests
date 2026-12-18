@@ -2,7 +2,6 @@
 Documentation    Yoda testautomation
 
 Library          DateTime
-# Resource    ../../../Common/Suite/suite.resource
 Resource         ../Resources/_generic_yoda.resource
 Resource         ../Resources/yoda_group.resource
 Resource         ../Resources/yoda_login.resource
@@ -102,12 +101,6 @@ Publication Flow Regression Test
     Sort And Clear Notifications
     ...                                               ${researcher_mail}
     ...                                               ${researcher_id}
-
-#    Clean Yoda
-#    ...    ${admin_user_mail}
-#    ...    ${admin_user_id}
-#    ...    ${test_main_category}
-#    ...    ${datamanager_mail}
 
 Second Publication Flow Regression Test
     [Documentation]    Precondition: Same as Publication Flow Regression Test
@@ -279,7 +272,5 @@ Check GoCommands
 
 *** Keywords ***
 TestSetup
-    # ${options}    Get Browser Options
-    # Create Webdriver    ${BROWSER}    options=${options}
     Create Webdriver                                  ${BROWSER}
     Maximize Browser Window
