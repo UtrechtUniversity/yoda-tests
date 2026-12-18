@@ -175,6 +175,7 @@ Fill In Funding
     Put Into View And Input Text                      //input[@id="yoda_Funding_Reference_0_Award_Number"]        ${award_number_value}
 
 Fill In Embargo End Date
+    Click Element And Highlight                       ${embargo_end_date}
     Fill In Date Field                                field=${embargo_end_date}
 
 Fill In Data Type
