@@ -21,7 +21,7 @@ Verify Vault Submission Is Unpublished
 Edit Metadata
     [Arguments]                                       ${timestamp: str}
     Click Element And Highlight                       //button[@class="btn btn-outline-secondary metadata-form"]
-    FOR    ${retry}    IN RANGE    3
+    FOR    ${retry: int}    IN RANGE    3
         Sleep                                             5s
         ${status: bool}                                   Run Keyword And Return Status
         ...                                               Wait Until Element Is Visible      //button[contains(text(),"Update")]               timeout=5s

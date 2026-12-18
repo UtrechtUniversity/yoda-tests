@@ -125,12 +125,12 @@ Select Vault Folder
 Sort Notifications To Oldest On Top
     ${time_elements: list}                            Get WebElements                    ${time_locator}
     ${timestamps_list: list}                          Create List
-    FOR    ${element}    IN    @{time_elements}
+    FOR    ${element: str}    IN    @{time_elements}
         ${text: str}                                      Get Text                           ${element}
         Append To List                                    ${timestamps_list}                 ${text}
     END
     ${datetime_list: list}                            Create List
-    FOR    ${ts}    IN    @{timestamps_list}
+    FOR    ${ts: str}    IN    @{timestamps_list}
         ${dt: datetime}                                   Convert Date                       ${ts}                    result_format=datetime                            date_format=%Y-%m-%d %H:%M
         Append To List                                    ${datetime_list}                   ${dt}
     END

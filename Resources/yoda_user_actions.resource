@@ -246,7 +246,7 @@ List Downloaded Files
 Delete Downloaded Files
     [Arguments]                                       ${pattern: str}=*
     ${files: list}=                                   List Files In Directory            ${DOWNLOAD_DIR}          pattern=${pattern}
-    FOR    ${file}    IN    @{files}
+    FOR    ${file: str}    IN    @{files}
         Remove File                                       ${DOWNLOAD_DIR}/${file}
     END
 
