@@ -125,7 +125,7 @@ Researcher Submits For Publication
     [Arguments]                                       ${researcher_mail}                 ${researcher_id}         ${timestamp}
     Login Local Yoda                                  ${researcher_mail}                 ${researcher_id}
     Go To Notifications
-    Submit for publication                            ${timestamp}
+    Submit For Publication                            ${timestamp}
     Accept Terms And Conditions
     Logout Yoda
 

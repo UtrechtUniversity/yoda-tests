@@ -17,7 +17,7 @@ ${default_password}    test
 Login Local Yoda
     [Documentation]    Logs in to the local Yoda portal in two steps: email first, then password.
     [Arguments]                                       ${email}                           ${username}
-    Go to                                             ${login_url}
+    Go To                                             ${login_url}
     Input Text And Highlight                          ${username_field}                  ${email}
     Click Element And Highlight                       ${submit_button}
     Input Password                                    ${password_field}                  ${default_password}

@@ -24,7 +24,7 @@ Click Element And Highlight
     [Arguments]                                       ${xpath}
     SeleniumLibrary.Wait Until Element Is Visible     ${xpath}                           timeout=${ELEMENT_TIMEOUT}
     SeleniumLibrary.Click Element                     ${xpath}
-    sleep                                             1s
+    Sleep                                             1s
 
 Input Text And Highlight
     [Arguments]                                       ${xpath}                           ${value}
@@ -43,7 +43,7 @@ Put Into View And Click
     ${x: int}=                                        Get Horizontal Position            ${xpath}
     ${y: int}=                                        Get Vertical Position              ${xpath}
     Execute Javascript                                window.scrollTo(${x}, ${${y}-${500}})
-    sleep                                             5
+    Sleep                                             5
     Click Element                                     ${xpath}
 
 Put Into View And Input Text
@@ -52,5 +52,5 @@ Put Into View And Input Text
     ${x: int}=                                        Get Horizontal Position            ${xpath}
     ${y: int}=                                        Get Vertical Position              ${xpath}
     Execute Javascript                                window.scrollTo(${x}, ${${y}-${500}})
-    sleep                                             5
+    Sleep                                             5
     SeleniumLibrary.Input Text                        ${xpath}                           ${value}

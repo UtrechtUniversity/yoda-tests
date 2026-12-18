@@ -10,9 +10,8 @@ Resource         ../Resources/yoda_navigation.resource
 Resource         ../Resources/yoda_user_actions.resource
 
 Suite Setup      Run Suite Initialization
-# Suite Teardown    suite.Teardown
 Test Setup       TestSetup
-Test Teardown    SeleniumLibrary.Close browser
+Test Teardown    SeleniumLibrary.Close Browser
 
 
 *** Variables ***

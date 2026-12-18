@@ -17,7 +17,6 @@ ignore = [
     "ANN02",
     "ANN03",
     "COM06",
-    "NAME18",
     "LEN34",
     "LEN28",
     "DEPR05",
